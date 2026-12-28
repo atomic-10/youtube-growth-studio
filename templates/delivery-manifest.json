@@ -1,0 +1,16 @@
+{
+  "schema_version": 1,
+  "channel_slug": "replace-with-confirmed-slug",
+  "generated_at": "YYYY-MM-DD",
+  "items": [
+    {
+      "path": "relative/path/to/artifact",
+      "purpose": "creator-facing description",
+      "status": "READY | NEEDS_REVIEW | MISSING",
+      "sensitive": false,
+      "rights_review": "PASS | WARNING | NOT_APPLICABLE"
+    }
+  ],
+  "missing_items": [],
+  "creator_approval_required": true
+}

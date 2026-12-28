@@ -48,3 +48,7 @@ State the date range, sample size/context, and whether metrics are channel-wide 
 ## Experiment design for future videos
 
 When data is sufficient, propose one low-cost, reversible experiment for a future upload. Define the hypothesis, one changed variable, comparison group or baseline, observation window, success signal, and confounders. Prefer comparable videos and disclose small samples. Do not call a result causal unless the design supports that conclusion. If evidence is thin, label the experiment exploratory and state what data would improve it.
+
+## Retention-specific review
+
+When an authorized retention curve or creator-provided export is available, state the video, date range, traffic/sample context, and data source. Identify visible dips/spikes and map them to supplied final-timeline timestamps. If only a script is available, label risks as structural hypotheses, not measured retention. Suggest what to inspect and at most one future experiment; never infer the curve proves why viewers left.

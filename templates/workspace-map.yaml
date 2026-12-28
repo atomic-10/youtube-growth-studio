@@ -1,0 +1,13 @@
+channel_slug: replace-with-confirmed-slug
+workspace_root: replace-with-confirmed-allowed-root
+last_verified: YYYY-MM-DD
+artifacts:
+  channel_profile: channel-profile.yaml
+  audience_brief: audience-brief.md
+  voice_guide: channel-voice-guide.md
+  calendar: content-calendar.md
+  production_checklist: production-checklist.md
+projects: []
+exports: []
+credential_location: outside-workspace-env-or-secret-store
+notes: Keep channel workspaces separate; never put secrets or private analytics in this file.

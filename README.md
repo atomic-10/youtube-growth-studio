@@ -1,6 +1,6 @@
 # YouTube Growth & Production Studio
 
-A modular Claude Code plugin for YouTube topic research, scripting, channel voice, storyboards, audio, editing, QA, packaging, and analytics. Creator approval gates protect expensive operations and publishing remains manual.
+A modular Claude Code plugin for YouTube research, audience strategy, scripting, calendars, storyboards, editing, Shorts, localization, QA, and analytics. Creator approval gates protect expensive operations and publishing remains manual.
 
 ![Workflow overview (illustration, not a UI screenshot)](docs/screenshots/workflow-overview.svg)
 
@@ -12,6 +12,17 @@ Install the marketplace and plugin with:
 /plugin marketplace add navedul606/youtube-growth-studio
 /plugin install youtube-growth-studio --marketplace navedul606/youtube-growth-studio
 ```
+
+## Creator workflows
+
+- `/content-calendar` plans a realistic, evidence-aware upload calendar.
+- `/shorts-package` extracts standalone short-form candidates from approved scripts or final timelines.
+- `/localize-video` adapts scripts, captions, and metadata for a chosen locale with claim-parity checks.
+- `/channel-workspace` keeps channel artifacts separated and resumable.
+- `/retention-review` interprets authorized retention data without claiming causation.
+- `/delivery-pack` builds a manifest of existing handoff files and blockers.
+
+The plugin does not schedule or publish automatically. External media providers and analytics credentials are optional and must be configured by the creator.
 
 ## Checks
 

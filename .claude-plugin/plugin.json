@@ -1,7 +1,7 @@
 {
   "name": "youtube-growth-studio",
-  "version": "0.2.0",
-  "description": "A modular, production-oriented YouTube content studio for topic research, scripting, character design, storyboarding, audio, editing, rendering, QA, packaging, and analytics with creator approval gates.",
+  "version": "0.3.0",
+  "description": "An evidence-led YouTube creator plugin for audience strategy, research, scripting, storyboards, editing, QA, packaging, Shorts, localization, calendars, and analytics. Creator approval gates keep publishing manual.",
   "author": {
     "name": "naved"
   },
