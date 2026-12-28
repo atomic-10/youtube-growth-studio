@@ -1,0 +1,133 @@
+{
+  "$comment": "Timeline — the editing source of truth. Clips reference assets only with registry status OK. Checkpoint info makes any stage resumable from its last verified state.",
+  "project": {
+    "project_id": "PROJECT_ID",
+    "title_working": "WORKING TITLE",
+    "created": "2026-12-15",
+    "updated": "2026-12-15"
+  },
+  "format": {
+    "fps": 30,
+    "resolution": { "width": 1920, "height": 1080 },
+    "pixel_format": "yuv420p",
+    "audio_sample_rate": 48000
+  },
+  "tracks": [
+    {
+      "name": "V1 - base picture",
+      "type": "video",
+      "clips": [
+        {
+          "source": "out/scenes/SCENE_01.mp4",
+          "in": "00:00:00.000",
+          "out": "00:00:30.000",
+          "position": "00:00:00.000",
+          "filters": [],
+          "volume": null,
+          "$comment": "in/out = source-file range; position = timeline placement. filters = ffmpeg filter strings, e.g. [\"eq=contrast=1.06:saturation=1.1\"]"
+        },
+        {
+          "source": "out/scenes/SCENE_02.mp4",
+          "in": "00:00:00.000",
+          "out": "00:00:45.000",
+          "position": "00:00:29.500",
+          "filters": [],
+          "volume": null,
+          "$comment": "overlapping position = xfade transition point (0.5s here)"
+        }
+      ]
+    },
+    {
+      "name": "V2 - overlays",
+      "type": "video",
+      "clips": [
+        {
+          "source": "assets/graphics/lower_third.png",
+          "in": "00:00:00.000",
+          "out": "00:00:08.000",
+          "position": "00:00:02.000",
+          "filters": ["fade=t=in:st=0:d=0.5:alpha=1"],
+          "volume": null
+        }
+      ]
+    },
+    {
+      "name": "A1 - narration",
+      "type": "audio",
+      "clips": [
+        {
+          "source": "assets/audio/narration_full_v2.wav",
+          "in": "00:00:00.000",
+          "out": "00:09:30.000",
+          "position": "00:00:00.000",
+          "filters": [],
+          "volume": 1.0
+        }
+      ]
+    },
+    {
+      "name": "A2 - dialogue",
+      "type": "audio",
+      "clips": []
+    },
+    {
+      "name": "A3 - music",
+      "type": "audio",
+      "clips": [
+        {
+          "source": "assets/music/heartbeat_tension_v2.wav",
+          "in": "00:00:00.000",
+          "out": "00:02:10.000",
+          "position": "00:00:00.000",
+          "filters": ["afade=t=in:d=1.0", "afade=t=out:st=125:d=3"],
+          "volume": 0.22,
+          "ducking": { "keyed_by": "A1 - narration", "ratio": 8, "threshold_db": -32 }
+        }
+      ]
+    },
+    {
+      "name": "A4 - ambience",
+      "type": "audio",
+      "clips": []
+    },
+    {
+      "name": "A5 - sfx",
+      "type": "audio",
+      "clips": []
+    },
+    {
+      "name": "A6 - foley",
+      "type": "audio",
+      "clips": []
+    }
+  ],
+  "subtitles": {
+    "ref": "assets/captions/captions_v1.srt",
+    "burned_in": false,
+    "$comment": "Sidecar SRT preferred for YouTube; burn-in only for previews or stylistic necessity."
+  },
+  "audio_mix": {
+    "ref": "audio/cue-sheet.json",
+    "loudness_target": { "integrated_lufs": -14, "true_peak_dbtp": -1.0, "lra": 11 },
+    "normalization_method": "loudnorm two-pass (see references/ffmpeg-techniques.md §3)"
+  },
+  "render_settings": {
+    "preview": { "scale": "960x540", "crf": 26, "preset": "veryfast", "purpose": "creator approval only" },
+    "final": { "crf": 17, "preset": "slow", "codec": "libx264", "audio": "aac 192k", "movflags": "+faststart" },
+    "approval_required_before_final_render": true
+  },
+  "checkpoints": {
+    "$comment": "Resumability: record last verified state after each completed operation. Any session resumes from here; verified work is never redone.",
+    "last_checkpoint": {
+      "state": "SCENES_ASSEMBLED",
+      "verified_files": ["out/scenes/SCENE_01.mp4", "out/scenes/SCENE_02.mp4"],
+      "decode_test_passed": true,
+      "timestamp": "2026-12-15T14:30:00Z",
+      "notes": "SCENE_03 pending re-render after storyboard revision r2"
+    },
+    "history": [
+      { "state": "SCENES_RENDERED", "timestamp": "2026-12-15T10:00:00Z" },
+      { "state": "SCENES_ASSEMBLED", "timestamp": "2026-12-15T14:30:00Z" }
+    ]
+  }
+}

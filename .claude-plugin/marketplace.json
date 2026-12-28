@@ -1,0 +1,14 @@
+{
+  "name": "youtube-growth-studio-marketplace",
+  "description": "Claude Code plugin marketplace for the YouTube Growth & Production Studio.",
+  "owner": {
+    "name": "naved"
+  },
+  "plugins": [
+    {
+      "name": "youtube-growth-studio",
+      "source": "./",
+      "description": "End-to-end YouTube production studio: research, scripts, original characters, audio, editing, QC, packaging."
+    }
+  ]
+}

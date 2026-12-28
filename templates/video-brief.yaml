@@ -1,0 +1,57 @@
+# Video Brief — one per video project
+# Rule: DURATION SERVES CONTENT, NEVER THE REVERSE. Set a target only after
+# outlining what the content needs; if content outgrows or underfills the
+# target, change the target, not the content.
+
+meta:
+  created: 2026-12-15
+  updated: 2026-12-15
+  project_id: ""              # stable id used across storyboard/timeline/QC
+
+topic:
+  title_working: ""
+  one_line_promise: ""        # what the viewer walks away with, in one sentence
+  opportunity_score:
+    total: 0                  # from /find-topics; note "provisional" if any UNAVAILABLE
+    provisional: true         # true if any component was UNAVAILABLE
+    notes: ""
+  differentiation_angle: ""   # the one sentence no existing video covers
+
+audience:
+  target_segment: ""          # which persona segment from channel-profile.yaml
+  prior_knowledge: ""         # what they already know — sets the explanation floor
+  why_they_click: ""          # honest reason this earns a click
+
+content:
+  core_takeaway: ""           # THE single thing the video must deliver
+  secondary_takeaways: []
+  questions_to_answer: []     # must-know questions from research scope
+  open_questions: []          # unanswerable — video must be honest or drop these
+
+format:
+  type: ""                    # explainer, story, build-log, teardown, list, ...
+  target_duration: ""
+  duration_note: "Target only — duration serves content, never the reverse."
+  pacing_style: ""            # e.g. dense-fast, measured-story
+
+creative:
+  cta: ""                     # single, clear action; may be "none"
+  hook_direction: ""          # type + approach; actual hooks live in the script's HOOK section (>=3 candidates)
+  references: []              # inspirations / prior art; each must include what we do differently
+  characters_needed: []       # references to character-profile.yaml entries (APPROVED only at production)
+  visual_style_notes: ""
+
+constraints:
+  policy_flags: []            # health/finance/tragedy/minors/controversy + required care
+  asset_constraints: []       # e.g. no budget for licensed music -> original/library CC-BY only
+  deadline: ""
+  hard_limits: []             # things the video must not do/say/claim
+
+research:
+  report_path: ""             # templates/research-report.md for this topic
+  claim_discipline: "Script asserts only VERIFIED claims as fact; UNVERIFIED hedged or cut; DISPUTED framed as contested."
+
+status:
+  stage: ""                   # briefed / researching / researched / scripting / approved-for-production / in-production / qc / packaged / published
+  approvals: []               # {what, who, when}
+  blockers: []

@@ -1,0 +1,80 @@
+{
+  "$comment": "Asset registry — no asset enters the timeline without an entry here. Unknown license status = NEEDS_REVIEW, never OK. BLOCKED assets never render. Online content is never assumed free to use; fair use is never claimed automatically — questionable material goes NEEDS_REVIEW for manual review and, where warranted, human legal judgment.",
+  "project_id": "PROJECT_ID",
+  "created": "2026-12-15",
+  "updated": "2026-12-15",
+  "assets": [
+    {
+      "id": "ASSET-001",
+      "filename": "assets/video/archival_bridge_footage.mp4",
+      "type": "video",
+      "type_options": "video | audio | image | font | music | sfx",
+      "source": "https://example.org/source-page",
+      "creator": "Jane Example / State Archive",
+      "license": {
+        "name": "Public domain (US, pre-1930 publication)",
+        "url": "https://example.org/license-statement",
+        "$comment": "Record the license PAGE URL + date accessed; screenshot archived alongside."
+      },
+      "attribution_required": false,
+      "attribution_text": null,
+      "date_added": "2026-12-15",
+      "verified_by": "creator-handle",
+      "status": "OK",
+      "status_options": "OK | NEEDS_REVIEW | BLOCKED",
+      "notes": "PD status verified for US jurisdiction; restoration/edition concerns checked — using original scan, not annotated edition."
+    },
+    {
+      "id": "ASSET-002",
+      "filename": "assets/music/heartbeat_tension_v2.wav",
+      "type": "music",
+      "source": "https://library.example.com/track/123",
+      "creator": "Composer Name (via Library Subscription)",
+      "license": {
+        "name": "Royalty-free with attribution — Library Plan, active subscription",
+        "url": "https://library.example.com/license-terms",
+        "license_id": "LIB-12345"
+      },
+      "attribution_required": true,
+      "attribution_text": "\"Heartbeat Tension\" by Composer Name — library.example.com/track/123 (License LIB-12345)",
+      "date_added": "2026-12-15",
+      "verified_by": "creator-handle",
+      "status": "OK",
+      "notes": "Subscription active at date of use; receipt saved to licenses/ for Content ID disputes."
+    },
+    {
+      "id": "ASSET-003",
+      "filename": "assets/images/news_screenshot.png",
+      "type": "image",
+      "source": "https://news.example.com/article",
+      "creator": "News Outlet Photographer",
+      "license": {
+        "name": "UNKNOWN — no license statement on page",
+        "url": null
+      },
+      "attribution_required": true,
+      "attribution_text": null,
+      "date_added": "2026-12-15",
+      "verified_by": "assistant",
+      "status": "NEEDS_REVIEW",
+      "notes": "Short excerpt as commentary candidate. Creator must review manually (license, replace, cut, or accept risk with decision recorded). Excluded from final renders until resolved — timeline carries placeholder. Fair use is never claimed by the plugin."
+    },
+    {
+      "id": "ASSET-004",
+      "filename": "assets/fonts/display_font.ttf",
+      "type": "font",
+      "source": "https://fonts.example.com/font",
+      "creator": "Type Designer Name",
+      "license": {
+        "name": "SIL OFL 1.1",
+        "url": "https://openfontlicense.org"
+      },
+      "attribution_required": false,
+      "attribution_text": null,
+      "date_added": "2026-12-15",
+      "verified_by": "assistant",
+      "status": "OK",
+      "notes": "OFL permits embedding/broadcast; confirmed no reserved font name violation."
+    }
+  ]
+}

@@ -1,0 +1,13 @@
+{
+  "mcpServers": {
+    "youtube-production": {
+      "command": "node",
+      "args": ["${CLAUDE_PLUGIN_ROOT}/servers/production-mcp/src/index.js"],
+      "env": {
+        "YGS_ALLOWED_ROOTS": "${YGS_ALLOWED_ROOTS}",
+        "YGS_FFMPEG_PATH": "${YGS_FFMPEG_PATH}",
+        "YGS_FFPROBE_PATH": "${YGS_FFPROBE_PATH}"
+      }
+    }
+  }
+}

@@ -1,0 +1,72 @@
+{
+  "$comment": "Storyboard — one entry per script scene. Renders only proceed for scenes whose referenced characters are APPROVED (locked) and whose asset_needs all have OK asset-registry entries.",
+  "project": {
+    "project_id": "PROJECT_ID",
+    "title_working": "WORKING TITLE",
+    "script_version": "script-v3-approved",
+    "fps": 30,
+    "resolution": "1920x1080",
+    "created": "2026-12-15",
+    "updated": "2026-12-15"
+  },
+  "characters": [
+    {
+      "id": "CHAR-01",
+      "name": "Example Name",
+      "profile_path": "characters/CHAR-01/profile.yaml",
+      "reference_sheet_path": "characters/CHAR-01/reference-sheet.json",
+      "bible_path": "characters/CHAR-01/bible.md",
+      "approval_status": "APPROVED",
+      "$comment": "approval_status: DRAFT | PENDING_APPROVAL | APPROVED (locked). Scenes may not reference non-APPROVED characters."
+    }
+  ],
+  "scenes": [
+    {
+      "id": "SCENE_01",
+      "timestamp": { "start": "0:00", "end": "0:30" },
+      "duration_seconds": 30,
+      "purpose": "HOOK",
+      "script_excerpt": "First line of narration, for sync checking",
+      "visual_description": "What the viewer sees: full description of framing, action, graphics",
+      "camera_motion": "static | slow-push-in | pan-left | handheld | ...",
+      "on_screen_text": [
+        { "text": "EXACT TEXT", "position": "lower-third", "timing": "0:04-0:09", "style_ref": "styles/kinetic-text" }
+      ],
+      "character_refs": ["CHAR-01"],
+      "asset_needs": [
+        {
+          "asset_id": "ASSET-012",
+          "description": "public-domain diagram of USB connector history",
+          "registry_status": "OK",
+          "$comment": "Every asset must exist in asset-registry.json with status OK before this scene renders."
+        }
+      ],
+      "audio_cues": [
+        { "cue_id": "AUD-001", "track": "music", "start": "0:00", "end": "0:30", "notes": "opens on downbeat" }
+      ],
+      "render_tool": "remotion",
+      "$comment": "render_tool: remotion | ffmpeg | still+ffmpeg | manual. If remotion and Remotion is not installed, scene is UNAVAILABLE, not skipped silently.",
+      "remotion_composition": "SCENE_01",
+      "vfx_notes": "",
+      "status": "NOT_STARTED",
+      "$comment_status": "NOT_STARTED | BOARDED | ANIMATING | RENDERED | QC_PASSED | BLOCKED"
+    },
+    {
+      "id": "SCENE_02",
+      "timestamp": { "start": "0:30", "end": "1:15" },
+      "duration_seconds": 45,
+      "purpose": "SETUP",
+      "script_excerpt": "...",
+      "visual_description": "...",
+      "camera_motion": "slow-push-in",
+      "on_screen_text": [],
+      "character_refs": [],
+      "asset_needs": [],
+      "audio_cues": [],
+      "render_tool": "ffmpeg",
+      "remotion_composition": null,
+      "vfx_notes": "zoompan Ken Burns on still, per references/ffmpeg-techniques.md",
+      "status": "NOT_STARTED"
+    }
+  ]
+}

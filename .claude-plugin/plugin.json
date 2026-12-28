@@ -1,0 +1,10 @@
+{
+  "name": "youtube-growth-studio",
+  "version": "0.1.0",
+  "description": "A modular, production-oriented YouTube content studio for topic research, scripting, character design, storyboarding, audio, editing, rendering, QA, packaging, and analytics with creator approval gates.",
+  "author": {
+    "name": "naved"
+  },
+  "mcpServers": "./.mcp.json",
+  "icon": ".claude-plugin/icon.png"
+}

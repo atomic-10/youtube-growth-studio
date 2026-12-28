@@ -1,0 +1,72 @@
+# Character Profile — design record + status
+# Status flow: DRAFT -> PENDING_APPROVAL -> APPROVED (locked).
+# An APPROVED design is LOCKED: bible/reference/palette frozen. Changes
+# require new explicit authorization and an entry in the bible's
+# change-history (append-only). Never self-approve.
+
+meta:
+  created: 2026-12-15
+  updated: 2026-12-15
+  designer: ""
+  version: "1.0"
+
+character:
+  name: ""
+  role_in_channel: ""            # mascot, mentor, narrator-avatar, recurring comic foil, ...
+  personality_summary: ""        # 2-4 sentences; drives expression system and mannerisms
+
+visual_identity:
+  silhouette_description: ""     # "reads as: X" — must survive pure-black thumbnail test
+  shape_language:
+    dominant: "circle | square | triangle"
+    contrast: ""                 # at most one
+    rationale: ""
+  palette:
+    primary:
+      - { element: "", hex: "#000000", meaning: "" }
+    accent:
+      - { element: "", hex: "#000000", meaning: "" }
+    grayscale_test: "PASS/FAIL note — character must read in grayscale"
+  costume_spec:
+    items: []                   # each with a "why" (biography/role tie-in)
+    fabric_or_material_notes: ""
+  signature_accessory:
+    description: ""
+    placement: ""
+    originality_note: ""        # strictest similarity check applies here
+  proportions:
+    head_heights: ""            # e.g. "5.5 heads"
+    limb_ratios: ""
+    eye_size_relative: ""
+
+voice_manner:
+  speech_pattern: ""            # rhythm, vocabulary, catchphrases — mannerisms are part of identity
+  movement_pattern: ""          # signature gestures, walk, idle behavior
+  mannerism_rules: []
+
+status:
+  approval: "DRAFT"             # DRAFT | PENDING_APPROVAL | APPROVED (locked)
+  approved_by: ""               # creator name/handle
+  approved_when: ""
+  locked: false
+
+similarity_check_record:
+  date: ""
+  compared_against: []          # existing characters checked (list)
+  element_scores:
+    silhouette: "DISTINCT | SIMILAR | NEAR-MATCH"
+    palette: "DISTINCT | SIMILAR | NEAR-MATCH"
+    costume: "DISTINCT | SIMILAR | NEAR-MATCH"
+    signature_accessory: "DISTINCT | SIMILAR | NEAR-MATCH"
+    proportions: "DISTINCT | SIMILAR | NEAR-MATCH"
+    mannerisms: "DISTINCT | SIMILAR | NEAR-MATCH"
+  verdict: "PASS | REVISE | REJECT"   # workflow verdict, not a legal opinion
+  rounds: []                     # REVISE history: {round, elements fixed, re-check date}
+  reviewer: ""
+
+artifacts:
+  bible_path: ""                # character-design-bible.md
+  reference_sheet_path: ""      # character-reference-sheet.json
+  turnaround_sheet_path: ""     # visual turnaround (front/side/back/3-quarter)
+
+notes: ""

@@ -1,0 +1,62 @@
+{
+  "$comment": "Character reference sheet — the canonical spec animators copy FROM (never from memory or a previous scene's output). Pairs with the design bible (narrative/DO-DON'T) and the profile (status/similarity record).",
+  "character": {
+    "name": "",
+    "id": "CHAR-01",
+    "bible_version_checked": "v1.0",
+    "approval_status": "APPROVED",
+    "reference_images": {
+      "$comment": "Paths to the actual rendered reference views in the project assets",
+      "front": "characters/CHAR-01/refs/front.png",
+      "side": "characters/CHAR-01/refs/side.png",
+      "back": "characters/CHAR-01/refs/back.png",
+      "three_quarter": "characters/CHAR-01/refs/three_quarter.png"
+    }
+  },
+  "views": {
+    "front": { "description": "Exact what-the-viewer-sees description: head, torso, limbs, accessory positions", "notes": "" },
+    "side": { "description": "", "notes": "depth cues: what overlaps what, silhouette edge" },
+    "back": { "description": "", "notes": "back markings/details that must appear" },
+    "three_quarter": { "description": "", "notes": "the workhorse view — most animation frames" }
+  },
+  "expression_set": [
+    { "emotion": "neutral", "face_spec": "", "body_spec": "", "ref_image": "characters/CHAR-01/expr/neutral.png" },
+    { "emotion": "happy", "face_spec": "", "body_spec": "", "ref_image": "" },
+    { "emotion": "sad", "face_spec": "", "body_spec": "", "ref_image": "" },
+    { "emotion": "angry", "face_spec": "", "body_spec": "", "ref_image": "" },
+    { "emotion": "surprised", "face_spec": "", "body_spec": "", "ref_image": "" },
+    { "emotion": "afraid", "face_spec": "", "body_spec": "", "ref_image": "" },
+    { "emotion": "focused", "face_spec": "", "body_spec": "", "ref_image": "" },
+    { "emotion": "smug", "face_spec": "", "body_spec": "", "ref_image": "" }
+  ],
+  "props_accessories": [
+    {
+      "name": "signature accessory",
+      "description": "exact spec: shape, material, color (palette ref), size relative to body, attachment point",
+      "placement_rule": "CANON-LOCKED position — [which body location, never moved between scenes without authorized change]",
+      "ref_image": ""
+    },
+    { "name": "other prop", "description": "", "placement_rule": "", "ref_image": "" }
+  ],
+  "palette": {
+    "note": "Exact hex values per element; grayscale-read check recorded in bible §5",
+    "elements": [
+      { "element": "", "hex": "#RRGGBB" }
+    ]
+  },
+  "proportions": {
+    "head_heights": "e.g. 5.5",
+    "head_width_vs_height": "e.g. 0.82",
+    "shoulder_width_in_heads": "",
+    "arm_length_to": "e.g. mid-thigh",
+    "leg_length_in_heads": "",
+    "eye_width_relative_to_face": "e.g. 1/3 face width",
+    "nose_mouth_placement": ""
+  },
+  "usage_rules": [
+    "Copy proportions/palette/accessories from THIS sheet, not from previous scene output",
+    "Grading/VFX must not shift canonical colors (QC checks palette drift)",
+    "Signature accessory is never removed, recolored, or moved without an authorized bible change",
+    "Forbidden variations are listed in the bible §8 DON'T — this sheet defines the canon they violate"
+  ]
+}

@@ -1,0 +1,62 @@
+# Channel Profile — working document, populated by /channel-audit
+# Audience entries below are a HYPOTHESIS inferred from content, not a
+# measurement, unless real analytics are provided. Never invent metrics.
+
+meta:
+  created: 2026-12-15
+  updated: 2026-12-15
+
+channel:
+  name: ""                    # e.g. "Bridge & Bolt Engineering"
+  url_or_handle: ""           # only if creator supplied
+  niche: ""                   # narrowly defined — "everything for everyone" is a finding, note it here
+  stated_mission: ""          # in the creator's own words
+  tone: ""                    # e.g. curious, story-driven, no-hype
+
+audience_persona:
+  primary:
+    demographics: ""          # age range, context — as hypothesis unless measured
+    motivations: ""           # what problem/interest brings them
+    viewing_context: ""       # when/how they watch (commute, desktop deep-dives, background)
+  secondary:
+    demographics: ""
+    motivations: ""
+    viewing_context: ""
+  aspirational:
+    description: ""           # who the channel wants to reach next
+
+content_pillars:
+  - name: ""                  # e.g. "Hidden design decisions"
+    description: ""
+    examples: []              # past video titles (creator-supplied only)
+
+tone_and_voice:
+  voice_notes: ""             # sentence rhythm, humor level, formality
+  banned_patterns: []         # e.g. clickbait phrasing, "hey guys", overclaiming
+  signature_moves: []         # recurring structural/tone elements viewers recognize
+
+upload_cadence:
+  stated: ""                  # e.g. "one video every 2 weeks"
+  actual_pattern: ""          # observed from what creator provided; UNAVAILABLE if unknown
+  formats_used: []            # e.g. explainer, build-log, teardown
+
+differentiators:
+  - ""                        # why a viewer picks this channel over alternatives
+
+known_gaps:
+  content: []                 # topics the niche demands that the channel ignores
+  format: []                  # underused formats fitting channel strengths
+  packaging: []               # title/thumbnail patterns under-serving content
+  positioning: []             # unclear promise or mixed niche signals
+
+constraints:
+  time_budget: ""             # hours/week the creator can invest
+  tools: []                   # installed and usable tools only — never list uninstalled tools
+  skills: []
+  team_size: ""
+
+competitors:                  # qualitative only — no invented stats
+  named_by_creator: []
+  observations: []
+
+data_availability_notes: ""   # what was UNAVAILABLE in this profile and why
