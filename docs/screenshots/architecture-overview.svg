@@ -1,0 +1,71 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="590" viewBox="0 0 1200 590" role="img" aria-labelledby="title desc">
+  <title id="title">YouTube Growth Studio architecture</title>
+  <desc id="desc">Creator works through Claude Code commands, skills, and specialist agents. Outputs and approval gates connect to an optional allowlisted production MCP server and local media tools.</desc>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#101827"/><stop offset="1" stop-color="#172b3d"/></linearGradient>
+    <linearGradient id="accent" x1="0" y1="0" x2="1" y2="0"><stop stop-color="#ff725e"/><stop offset="1" stop-color="#ffb454"/></linearGradient>
+    <filter id="shadow" x="-20%" y="-20%" width="140%" height="150%"><feDropShadow dx="0" dy="8" stdDeviation="9" flood-color="#000" flood-opacity=".25"/></filter>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#7ea6ba"/></marker>
+    <style>
+      text{font-family:Inter,Segoe UI,Arial,sans-serif;fill:#edf4f7}.title{font-size:30px;font-weight:700}.sub{font-size:15px;fill:#a8bfca}.head{font-size:18px;font-weight:700}.body{font-size:14px;fill:#c5d5dc}.tiny{font-size:12px;fill:#9bb5c1}.box{fill:#1d3445;stroke:#426174;stroke-width:1.5}.pill{fill:#263f50;stroke:#547286;stroke-width:1}
+    </style>
+  </defs>
+  <rect width="1200" height="590" rx="24" fill="url(#bg)"/>
+  <rect x="40" y="38" width="7" height="42" rx="4" fill="url(#accent)"/>
+  <text class="title" x="66" y="65">How the plugin is put together</text>
+  <text class="sub" x="66" y="92">Creator-controlled workflow · local production tools · no automatic publishing</text>
+
+  <g filter="url(#shadow)">
+    <rect class="box" x="48" y="160" width="205" height="274" rx="18"/>
+    <rect x="48" y="160" width="205" height="6" rx="3" fill="url(#accent)"/>
+    <text class="head" x="72" y="199">Creator</text>
+    <text class="body" x="72" y="232">Briefs and source files</text>
+    <text class="body" x="72" y="259">Channel context</text>
+    <text class="body" x="72" y="286">Review and approvals</text>
+    <rect class="pill" x="70" y="323" width="160" height="72" rx="12"/>
+    <text class="tiny" x="86" y="350">Final publish decision</text>
+    <text class="tiny" x="86" y="371">always stays with creator</text>
+  </g>
+
+  <g filter="url(#shadow)">
+    <rect class="box" x="321" y="135" width="310" height="323" rx="18"/>
+    <rect x="321" y="135" width="310" height="6" rx="3" fill="#4fc0b2"/>
+    <text class="head" x="347" y="175">Claude Code plugin</text>
+    <rect class="pill" x="345" y="197" width="260" height="60" rx="12"/>
+    <text class="head" x="365" y="224">32 commands</text><text class="tiny" x="365" y="244">workflow entry points</text>
+    <rect class="pill" x="345" y="271" width="260" height="60" rx="12"/>
+    <text class="head" x="365" y="298">21 specialist agents</text><text class="tiny" x="365" y="318">reviews and focused tasks</text>
+    <rect class="pill" x="345" y="345" width="260" height="60" rx="12"/>
+    <text class="head" x="365" y="372">17 skills + templates</text><text class="tiny" x="365" y="392">repeatable guidance and artifacts</text>
+    <text class="tiny" x="348" y="435">Research → plan → produce → review → hand off</text>
+  </g>
+
+  <g filter="url(#shadow)">
+    <rect class="box" x="700" y="160" width="215" height="274" rx="18"/>
+    <rect x="700" y="160" width="215" height="6" rx="3" fill="#70a9ff"/>
+    <text class="head" x="724" y="199">Production MCP</text>
+    <text class="body" x="724" y="232">15 local tools</text>
+    <text class="body" x="724" y="259">Path allowlist checks</text>
+    <text class="body" x="724" y="286">No-overwrite guards</text>
+    <rect class="pill" x="722" y="323" width="170" height="72" rx="12"/>
+    <text class="tiny" x="738" y="350">Approval checkpoints</text>
+    <text class="tiny" x="738" y="371">before key operations</text>
+  </g>
+
+  <g filter="url(#shadow)">
+    <rect class="box" x="984" y="160" width="170" height="274" rx="18"/>
+    <rect x="984" y="160" width="170" height="6" rx="3" fill="#b28cff"/>
+    <text class="head" x="1007" y="199">Local tools</text>
+    <text class="body" x="1007" y="232">FFmpeg</text>
+    <text class="body" x="1007" y="259">FFprobe</text>
+    <text class="body" x="1007" y="286">Optional tools</text>
+    <rect class="pill" x="1006" y="323" width="126" height="72" rx="12"/>
+    <text class="tiny" x="1022" y="350">Media files</text>
+    <text class="tiny" x="1022" y="371">inside allowed roots</text>
+  </g>
+  <path d="M253 296H310" stroke="#7ea6ba" stroke-width="3" marker-end="url(#arrow)"/>
+  <path d="M631 296H689" stroke="#7ea6ba" stroke-width="3" marker-end="url(#arrow)"/>
+  <path d="M915 296H973" stroke="#7ea6ba" stroke-width="3" marker-end="url(#arrow)"/>
+  <text class="tiny" x="262" y="281">invoke</text><text class="tiny" x="640" y="281">approved actions</text><text class="tiny" x="923" y="281">run locally</text>
+  <text class="tiny" x="48" y="535">Illustrative architecture. Optional integrations and external tools must be configured separately.</text>
+</svg>
