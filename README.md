@@ -7,8 +7,8 @@ A modular Claude Code plugin for YouTube topic research, scripting, channel voic
 After publishing, install with:
 
 ```text
-/plugin marketplace add naved/youtube-growth-studio
-/plugin install youtube-growth-studio --marketplace naved/youtube-growth-studio
+/plugin marketplace add navedul606/youtube-growth-studio
+/plugin install youtube-growth-studio --marketplace navedul606/youtube-growth-studio
 ```
 
 ## Requirements
@@ -22,3 +22,4 @@ After publishing, install with:
 The production MCP server restricts file access to `YGS_ALLOWED_ROOTS`. Never commit credentials or private channel analytics. Configure secrets through local environment variables. Publishing is manual and creator controlled.
 
 See `docs/CAPABILITIES.md` for supported and partial features.
+
