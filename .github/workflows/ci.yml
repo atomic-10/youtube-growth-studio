@@ -1,0 +1,33 @@
+name: Plugin checks
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  plugin-and-mcp:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Validate JSON manifests
+        run: |
+          node -e "JSON.parse(require('fs').readFileSync('.claude-plugin/plugin.json','utf8')); JSON.parse(require('fs').readFileSync('.claude-plugin/marketplace.json','utf8')); JSON.parse(require('fs').readFileSync('.mcp.json','utf8'));"
+      - name: Check agent references and removed animation entrypoints
+        run: node scripts/check-agent-refs.mjs
+      - name: MCP security smoke tests
+        working-directory: servers/production-mcp
+        run: |
+          npm install --ignore-scripts
+          npm test
+      - name: Install FFmpeg
+        run: sudo apt-get update && sudo apt-get install -y ffmpeg
+      - name: End-to-end render and QC
+        run: node tests/e2e/render-e2e.mjs
