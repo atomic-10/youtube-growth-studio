@@ -6,10 +6,10 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/navedul606/youtube-growth-studio/actions/workflows/ci.yml"><img alt="CI" src="https://github.com/navedul606/youtube-growth-studio/actions/workflows/ci.yml/badge.svg"></a>
-  <a href="https://github.com/navedul606/youtube-growth-studio/releases"><img alt="Latest release" src="https://img.shields.io/github/v/release/navedul606/youtube-growth-studio"></a>
-  <a href="https://github.com/navedul606/youtube-growth-studio/blob/main/LICENSE"><img alt="MIT license" src="https://img.shields.io/badge/license-MIT-blue.svg"></a>
-  <a href="https://github.com/navedul606/youtube-growth-studio/stargazers"><img alt="GitHub stars" src="https://img.shields.io/github/stars/navedul606/youtube-growth-studio?style=social"></a>
+  <a href="https://github.com/atomic-10/youtube-growth-studio/actions/workflows/ci.yml"><img alt="CI" src="https://github.com/atomic-10/youtube-growth-studio/actions/workflows/ci.yml/badge.svg"></a>
+  <a href="https://github.com/atomic-10/youtube-growth-studio/releases"><img alt="Latest release" src="https://img.shields.io/github/v/release/atomic-10/youtube-growth-studio"></a>
+  <a href="https://github.com/atomic-10/youtube-growth-studio/blob/main/LICENSE"><img alt="MIT license" src="https://img.shields.io/badge/license-MIT-blue.svg"></a>
+  <a href="https://github.com/atomic-10/youtube-growth-studio/stargazers"><img alt="GitHub stars" src="https://img.shields.io/github/stars/atomic-10/youtube-growth-studio?style=social"></a>
 </p>
 
 ![Workflow overview illustration](docs/screenshots/workflow-overview.svg)
@@ -33,8 +33,8 @@ The repository includes **21 specialist agents**, **32 slash commands**, and **1
 In Claude Code, add the marketplace and install the plugin:
 
 ```text
-/plugin marketplace add navedul606/youtube-growth-studio
-/plugin install youtube-growth-studio --marketplace navedul606/youtube-growth-studio
+/plugin marketplace add atomic-10/youtube-growth-studio
+/plugin install youtube-growth-studio --marketplace atomic-10/youtube-growth-studio
 ```
 
 Restart or open a Claude Code session, then try `/channel-audit` or `/find-topics`.
