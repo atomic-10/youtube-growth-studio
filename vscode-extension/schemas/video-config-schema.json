@@ -1,0 +1,88 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://github.com/navedul606/youtube-growth-studio/schemas/video-config-schema.json",
+  "title": "YouTube Video Configuration",
+  "type": "object",
+  "required": ["title"],
+  "properties": {
+    "title": {
+      "type": "string",
+      "description": "Video title (max 100 chars for YouTube)",
+      "minLength": 1,
+      "maxLength": 100
+    },
+    "description": {
+      "type": "string",
+      "description": "Video description (max 5000 chars)",
+      "maxLength": 5000
+    },
+    "tags": {
+      "type": "array",
+      "description": "Video tags (max 500 chars total)",
+      "items": {
+        "type": "string",
+        "maxLength": 50
+      },
+      "maxItems": 30
+    },
+    "thumbnail": {
+      "type": "string",
+      "description": "Path to thumbnail image (1280x720 recommended)",
+      "format": "relative-path"
+    },
+    "privacyStatus": {
+      "type": "string",
+      "enum": ["private", "unlisted", "public"],
+      "default": "private",
+      "description": "Video privacy status"
+    },
+    "publishAt": {
+      "type": "string",
+      "description": "Scheduled publish time (ISO 8601)",
+      "format": "date-time"
+    },
+    "language": {
+      "type": "string",
+      "description": "Video language (ISO 639-1)",
+      "pattern": "^[a-z]{2}(-[A-Z]{2})?$",
+      "default": "en"
+    },
+    "categoryId": {
+      "type": "string",
+      "description": "YouTube category ID",
+      "pattern": "^\\d+$"
+    },
+    "playlistId": {
+      "type": "string",
+      "description": "Playlist ID to add video to",
+      "pattern": "^PL[a-zA-Z0-9_-]{32}$"
+    },
+    "madeForKids": {
+      "type": "boolean",
+      "default": false,
+      "description": "Whether video is made for kids (COPPA)"
+    },
+    "chapters": {
+      "type": "array",
+      "description": "Video chapters for timestamps",
+      "items": {
+        "type": "object",
+        "required": ["title", "startTime"],
+        "properties": {
+          "title": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 100
+          },
+          "startTime": {
+            "type": "string",
+            "description": "Chapter start time (HH:MM:SS or MM:SS)",
+            "pattern": "^(\\d{1,2}:)?\\d{1,2}:\\d{2}$"
+          }
+        }
+      },
+      "minItems": 1
+    }
+  },
+  "additionalProperties": false
+}

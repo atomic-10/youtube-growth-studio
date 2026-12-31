@@ -1,0 +1,34 @@
+{
+  "YouTube Video Config": {
+    "prefix": "ygs-video",
+    "body": [
+      "{",
+      "  \"title\": \"${1:Video Title}\",",
+      "  \"description\": \"${2:Video description...}\",",
+      "  \"tags\": [",
+      "    \"${3:tag1}\",",
+      "    \"${4:tag2}\",",
+      "    \"${5:tag3}\"",
+      "  ],",
+      "  \"thumbnail\": \"${6:assets/thumbnail.png}\",",
+      "  \"privacyStatus\": \"${7|private,unlisted,public|}\",",
+      "  \"publishAt\": \"${8:2024-01-15T10:00:00Z}\",",
+      "  \"language\": \"${9:en}\",",
+      "  \"categoryId\": \"${10:22}\",",
+      "  \"playlistId\": \"${11:PLxxxxxxxxxxxxxxxx}\",",
+      "  \"madeForKids\": ${12:false},",
+      "  \"chapters\": [",
+      "    {",
+      "      \"title\": \"${13:Intro}\",",
+      "      \"startTime\": \"${14:0:00}\"",
+      "    },",
+      "    {",
+      "      \"title\": \"${15:Main Content}\",",
+      "      \"startTime\": \"${16:1:30}\"",
+      "    }",
+      "  ]",
+      "}"
+    ],
+    "description": "Create a YouTube video configuration"
+  }
+}

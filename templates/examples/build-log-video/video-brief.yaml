@@ -1,0 +1,72 @@
+# Video Brief — one per video project
+# Rule: DURATION SERVES CONTENT, NEVER THE REVERSE. Set a target only after
+# outlining what the content needs; if content outgrows or underfills the
+# target, change the target, not the content.
+
+meta:
+  created: 2026-12-15
+  updated: 2026-12-15
+  project_id: "buildlog-001"
+
+topic:
+  title_working: "Building a YouTube Analytics Dashboard from Scratch (Python + SQLite + Streamlit)"
+  one_line_promise: "Viewers get a working, extensible dashboard that pulls their YouTube data via API and visualizes retention, traffic sources, and growth trends — all in one afternoon."
+  opportunity_score:
+    total: 74
+    provisional: true
+    notes: "Provisional: YouTube API quota limits UNAVAILABLE for exact daily call budget"
+  differentiation_angle: "Most tutorials stop at 'hello world' API call; this builds a production-ready dashboard with incremental sync, schema migration, and deployment."
+
+audience:
+  target_segment: "Creator-engineers comfortable with Python who want ownership of their analytics"
+  prior_knowledge: "Basic Python, SQL, virtual environments; has YouTube Data API key"
+  why_they_click: "Wants to stop paying for third-party tools and understand their data pipeline"
+
+content:
+  core_takeaway: "You can own your YouTube analytics pipeline end-to-end with ~200 lines of Python — here's the complete, production-pattern code."
+  secondary_takeaways:
+    - "Incremental sync with page tokens beats full re-fetch every time"
+    - "SQLite + WAL mode handles concurrent reads during API writes"
+    - "Streamlit caches expensive computations with @st.cache_data"
+    - "Deploy to Fly.io / Railway in 5 minutes with Docker"
+  questions_to_answer:
+    - "How to handle API quota efficiently?"
+    - "Schema evolution without losing historical data?"
+    - "Best way to visualize retention curves?"
+  open_questions:
+    - "Exact quota cost for 500-video channel with daily sync (YouTube doesn't publish per-endpoint costs)"
+
+format:
+  type: "build-log"
+  target_duration: "25-35 min"
+  duration_note: "Target only — duration serves content, never the reverse."
+  pacing_style: "code-first, narrated typing, intermittent explanation"
+
+creative:
+  cta: "Fork the repo, add your own metrics, share what you build"
+  hook_direction: "Live coding from empty folder to deployed dashboard — no cuts, no magic, just the real workflow"
+  references:
+    - "Coding Train 'Building a Dashboard' — we add production patterns (migrations, incremental sync, deploy)"
+    - "YouTube API docs — we show the gaps docs don't cover"
+  characters_needed: []
+  visual_style_notes: "Terminal recording (asciinema or OBS), code editor close-ups, browser demo of deployed app, architecture diagram at start/end"
+
+constraints:
+  policy_flags: []
+  asset_constraints: "All code MIT licensed; YouTube API terms allow personal analytics dashboards"
+  deadline: "2026-12-28"
+  hard_limits:
+    - "No hardcoded API keys in repo (use .env)"
+    - "Don't promise 'unlimited' quota — be honest about limits"
+    - "No 'copy-paste this and you're done' — viewer must get API key"
+
+research:
+  report_path: "templates/examples/build-log-video/research-report.md"
+  claim_discipline: "Script asserts only VERIFIED claims as fact; UNVERIFIED hedged or cut; DISPUTED framed as contested."
+
+status:
+  stage: "briefed"
+  approvals:
+    - { what: "topic-fit", who: "creator", when: "2026-12-12" }
+  blockers:
+    - "Need to verify Fly.io free tier still supports SQLite persistence"

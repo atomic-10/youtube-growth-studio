@@ -1,0 +1,235 @@
+# Channel Profile — one per channel identity
+# Used by agents to adapt tone, formatting, and assumptions to this channel.
+
+meta:
+  created: 2026-12-15
+  updated: 2026-12-15
+  channel_id: "UC_incidentreport"
+  handle: "@IncidentReport"
+
+identity:
+  name: "Incident Report"
+  tagline: "Real outages. Real debugging. No blame."
+  niche: "Production incident reconstructions — systematic debugging under pressure"
+  audience_persona: "On-call engineers, SREs, platform teams who want better instincts at 3AM"
+  value_proposition: "Every video is a real incident (sanitized), reconstructed live — showing the wrong turns, the method, and what changed after."
+
+brand:
+  voice:
+    tone: "calm under pressure, honest about mistakes, focused on process"
+    humor: "gallows humor — 'at least the pager works'"
+    authority: "shows actual logs, actual dashboards, actual wrong hypotheses"
+    prohibited:
+      [
+        "hero narrative",
+        "vendor bashing",
+        "real names/PII",
+        "it was simple in hindsight",
+      ]
+  visual:
+    color_palette:
+      primary: "#0F172A" # slate-900
+      accent: "#F59E0B" # amber-500 (warning)
+      highlight: "#EF4444" # red-500 (error)
+      background: "#1E293B"
+      text: "#F8FAFC"
+    fonts:
+      code: "JetBrains Mono"
+      ui: "Inter"
+      timeline: "Space Mono"
+    logo_usage: "pager icon + 'IR' monogram"
+    lower_third_template: "templates/assets/lower-third-ir.png"
+  music:
+    intro_track: "assets/audio/ir-intro-8s.wav" # 8s, pager-like tone resolving to calm
+    bed_tracks:
+      - "assets/audio/ir-bed-tense.wav" # low tension, investigation
+      - "assets/audio/ir-bed-calm.wav" # resolution, post-mortem
+    outro_track: "assets/audio/ir-outro-6s.wav"
+  sfx:
+    pager: "assets/sfx/pager-duty.wav"
+    alert: "assets/sfx/alert-chirp.wav"
+    typing: "assets/sfx/terminal-type.wav"
+    transition: "assets/sfx/page-turn.wav"
+
+content_pillars:
+  - id: "incident-reconstruction"
+    label: "Incident Reconstruction"
+    description: "Real outage from alert → root cause → fix → post-mortem"
+    frequency: "biweekly"
+    typical_duration: "20-30 min"
+    series_format: true
+  - id: "debugging-method"
+    label: "Debugging Method"
+    description: "One technique per video: hypothesis generation, log analysis, reproduction, etc."
+    frequency: "monthly"
+    typical_duration: "10-15 min"
+  - id: "on-call-patterns"
+    label: "On-Call Patterns"
+    description: "Runbooks, alert design, escalation, handoff — the meta skills"
+    frequency: "monthly"
+    typical_duration: "15-20 min"
+
+production_defaults:
+  resolution: "1920x1080"
+  fps: 30
+  codec: "h264_high"
+  bitrate: "12M"
+  audio_sample_rate: 48000
+  audio_bitrate: "192k"
+  recording_software: "OBS (dashboard recreation) + asciinema (terminal) + screen recording (repro script)"
+  editor: "DaVinci Resolve"
+  caption_style:
+    font: "Inter"
+    size: 46
+    color: "#F8FAFC"
+    background: "#0F172ACC"
+    position: "bottom-center"
+    max_lines: 2
+
+upload_defaults:
+  privacy: "unlisted"
+  category: "Science & Technology"
+  language: "en"
+  tags_base:
+    - "incident-response"
+    - "debugging"
+    - "sre"
+    - "on-call"
+    - "postmortem"
+  tags_per_pillar:
+    incident-reconstruction:
+      - "production-outage"
+      - "root-cause-analysis"
+      - "debugging-story"
+    debugging-method:
+      - "systematic-debugging"
+      - "hypothesis-testing"
+    on-call-patterns:
+      - "runbook"
+      - "alert-design"
+      - "escalation"
+  description_template: |
+    {one_line_summary}
+
+    Method: {debugging_framework_used}
+    Runbook excerpt: {runbook_link}
+
+    Chapters:
+    {chapters}
+
+    ---
+    Subscribe: https://youtube.com/@IncidentReport
+    Newsletter: https://incidentreport.dev (weekly debugging tips)
+    Runbook templates: https://github.com/IncidentReport/runbooks
+
+  end_screen:
+    subscribe_button: true
+    related_video: "latest"
+    playlist_link: "incident-reconstruction"
+  cards:
+    - time: "0:30"
+      type: "link"
+      url: "{runbook_link}"
+      title: "Runbook Template"
+    - time: "70%"
+      type: "video"
+      video_id: "debugging_method_latest"
+      title: "The Method Used Here"
+
+community:
+  comment_policy: "Share your similar incidents (sanitized); corrections welcome; no vendor wars"
+  pinned_comment_template: |
+    📋 Runbook: {runbook_link}
+    🛠 Method: {framework_name}
+    💬 Your similar story? Reply (sanitized!) — we learn from each other.
+
+  community_post_on_upload: true
+  community_post_template: |
+    New incident: {title}
+
+    {one_liner}. The method: {framework_name}.
+
+    Key moment: {key_insight}
+
+    Runbook: {runbook_link}
+
+    What's the worst page you've gotten?
+
+  shorts_from_longform: true
+  shorts_clips_per_video: 3
+  shorts_focus: "one wrong turn, one 'aha' moment, one runbook change"
+
+seo:
+  keyword_research_tool: "AnswerThePublic + Reddit r/sysadmin + r/sre"
+  title_patterns:
+    incident-reconstruction: "The {Incident Type} That Took Down Production: A Debugging Story"
+    debugging-method: "How to {Debugging Skill} When Production Is Burning"
+    on-call-patterns: "On-Call {Pattern}: {Specific Technique}"
+  thumbnail_style:
+    background: "dashboard with red alert + terminal split"
+    text: "max 3 words: 'Pool Exhaustion', 'Cascade Delete', 'Retry Storm'"
+    face: "none"
+    consistency: "same split layout; color = incident type (red=data, orange=latency, blue=config)"
+  description_first_150_chars: "Must name incident type + 'debugging story' + 'systematic method'"
+
+monetization:
+  ad_sense: true
+  sponsorships:
+    allowed: true
+    criteria: "observability, incident management, chaos engineering tools; must show real workflow"
+    disclosure: "verbal + description + Sponsored tag"
+  affiliates:
+    - "Datadog"
+    - "Honeycomb"
+    - "PagerDuty"
+    - "Gremlin"
+  products:
+    - "Newsletter (free)"
+    - "Runbook templates (free, GitHub)"
+    - "Incident commander workshop (paid, quarterly)"
+
+analytics:
+  track:
+    - "retention_at_hypothesis_reveal (when wrong turn shown)"
+    - "ctr_by_incident_type (data vs latency vs config)"
+    - "runbook_download_rate (per video)"
+    - "newsletter_conversion"
+  review_cadence: "per video"
+  action_thresholds:
+    retention_drop_at_wrong_turn: 10 # %
+    action: "add more context before wrong turn"
+
+legal:
+  music_license: "epidemic_sound_creator_plan"
+  sfx_license: "custom + freesound_cc0"
+  code_license: "MIT (demo/repro code)"
+  footage_sources:
+    - "dashboard_recreated (owned)"
+    - "terminal_recorded (owned)"
+    - "diagrams (excalidraw, owned)"
+  disclaimer_template: |
+    This video reconstructs a sanitized real incident for education.
+    All identifiers, data, and credentials are fictionalized.
+    Not affiliated with any company mentioned. No customer data shown.
+
+workflow:
+  approval_gates:
+    - "topic-fit"
+    - "legal-sanitization"
+    - "rough-cut"
+    - "final-cut"
+  typical_timeline_days: 21
+  batch_recording: false
+  batch_editing: true
+
+integrations:
+  github:
+    org: "IncidentReport"
+    auto_create_repo: true
+    repo_template: "templates/repo/incident"
+  newsletter:
+    provider: "buttondown"
+    auto_draft_on_upload: true
+  analytics_export:
+    destination: "google-sheets"
+    frequency: "per video"

@@ -1,0 +1,266 @@
+{
+  "name": "youtube-growth-studio",
+  "displayName": "YouTube Growth & Production Studio",
+  "description": "VS Code extension for YouTube Growth & Production Studio - plan, research, script, produce, and review YouTube videos with specialist agents and slash commands.",
+  "version": "0.3.0",
+  "publisher": "naved",
+  "engines": {
+    "vscode": "^1.90.0"
+  },
+  "categories": [
+    "Other",
+    "Snippets",
+    "Machine Learning"
+  ],
+  "keywords": [
+    "youtube",
+    "creator",
+    "video-production",
+    "claude",
+    "mcp",
+    "ffmpeg"
+  ],
+  "icon": "icon.png",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/navedul606/youtube-growth-studio"
+  },
+  "bugs": {
+    "url": "https://github.com/navedul606/youtube-growth-studio/issues"
+  },
+  "homepage": "https://github.com/navedul606/youtube-growth-studio#readme",
+  "activationEvents": [
+    "onCommand:youtube-growth-studio.openDashboard",
+    "onCommand:youtube-growth-studio.runAgent",
+    "onCommand:youtube-growth-studio.runSlashCommand",
+    "onCommand:youtube-growth-studio.openProjects",
+    "onCommand:youtube-growth-studio.openConfig",
+    "workspaceContains:**/.ygs-project.json"
+  ],
+  "main": "./out/extension.js",
+  "contributes": {
+    "commands": [
+      {
+        "command": "youtube-growth-studio.openDashboard",
+        "title": "YouTube Growth Studio: Open Dashboard",
+        "category": "YouTube Growth Studio",
+        "icon": "$(broadcast)"
+      },
+      {
+        "command": "youtube-growth-studio.runAgent",
+        "title": "YouTube Growth Studio: Run Specialist Agent",
+        "category": "YouTube Growth Studio",
+        "icon": "$(robot)"
+      },
+      {
+        "command": "youtube-growth-studio.runSlashCommand",
+        "title": "YouTube Growth Studio: Run Slash Command",
+        "category": "YouTube Growth Studio",
+        "icon": "$(terminal)"
+      },
+      {
+        "command": "youtube-growth-studio.openProjects",
+        "title": "YouTube Growth Studio: Open Projects Folder",
+        "category": "YouTube Growth Studio",
+        "icon": "$(folder-opened)"
+      },
+      {
+        "command": "youtube-growth-studio.openConfig",
+        "title": "YouTube Growth Studio: Open Configuration",
+        "category": "YouTube Growth Studio",
+        "icon": "$(gear)"
+      },
+      {
+        "command": "youtube-growth-studio.validateProject",
+        "title": "YouTube Growth Studio: Validate Project",
+        "category": "YouTube Growth Studio",
+        "icon": "$(check)"
+      },
+      {
+        "command": "youtube-growth-studio.runProductionCheck",
+        "title": "YouTube Growth Studio: Run Production Check",
+        "category": "YouTube Growth Studio",
+        "icon": "$(play-circle)"
+      },
+      {
+        "command": "youtube-growth-studio.openTroubleshooting",
+        "title": "YouTube Growth Studio: Open Troubleshooting Guide",
+        "category": "YouTube Growth Studio",
+        "icon": "$(question)"
+      }
+    ],
+    "menus": {
+      "commandPalette": [
+        {
+          "command": "youtube-growth-studio.openDashboard",
+          "when": "true"
+        },
+        {
+          "command": "youtube-growth-studio.runAgent",
+          "when": "true"
+        },
+        {
+          "command": "youtube-growth-studio.runSlashCommand",
+          "when": "true"
+        },
+        {
+          "command": "youtube-growth-studio.openProjects",
+          "when": "true"
+        },
+        {
+          "command": "youtube-growth-studio.openConfig",
+          "when": "true"
+        },
+        {
+          "command": "youtube-growth-studio.validateProject",
+          "when": "true"
+        },
+        {
+          "command": "youtube-growth-studio.runProductionCheck",
+          "when": "true"
+        },
+        {
+          "command": "youtube-growth-studio.openTroubleshooting",
+          "when": "true"
+        }
+      ],
+      "explorer/context": [
+        {
+          "command": "youtube-growth-studio.validateProject",
+          "when": "resourceExtname == .json",
+          "group": "youtube-growth-studio@1"
+        },
+        {
+          "command": "youtube-growth-studio.runProductionCheck",
+          "when": "resourceExtname == .json",
+          "group": "youtube-growth-studio@2"
+        }
+      ],
+      "view/title": [
+        {
+          "command": "youtube-growth-studio.openDashboard",
+          "when": "view == youtube-growth-studio.projectsView",
+          "group": "navigation"
+        }
+      ]
+    },
+    "views": {
+      "explorer": [
+        {
+          "id": "youtube-growth-studio.projectsView",
+          "name": "YouTube Projects",
+          "when": "workspaceContains:**/.ygs-project.json"
+        }
+      ]
+    },
+    "viewsContainers": {
+      "activitybar": [
+        {
+          "id": "youtube-growth-studio",
+          "title": "YouTube Growth Studio",
+          "icon": "resources/icon.svg"
+        }
+      ]
+    },
+    "configuration": {
+      "title": "YouTube Growth Studio",
+      "properties": {
+        "youtube-growth-studio.projectsPath": {
+          "type": "string",
+          "default": "${workspaceFolder}/projects",
+          "description": "Path to YouTube Growth Studio projects folder"
+        },
+        "youtube-growth-studio.configPath": {
+          "type": "string",
+          "default": "${workspaceFolder}/config",
+          "description": "Path to YouTube Growth Studio config folder"
+        },
+        "youtube-growth-studio.allowedRoots": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "default": [
+            "${workspaceFolder}/projects"
+          ],
+          "description": "Allowed roots for YGS_ALLOWED_ROOTS environment variable"
+        },
+        "youtube-growth-studio.autoValidate": {
+          "type": "boolean",
+          "default": true,
+          "description": "Auto-validate projects on save"
+        },
+        "youtube-growth-studio.mcpServerUrl": {
+          "type": "string",
+          "default": "http://localhost:3000",
+          "description": "MCP server URL for production rendering"
+        }
+      }
+    },
+    "keybindings": [
+      {
+        "command": "youtube-growth-studio.openDashboard",
+        "key": "ctrl+shift+y",
+        "mac": "cmd+shift+y",
+        "when": "editorTextFocus"
+      },
+      {
+        "command": "youtube-growth-studio.runAgent",
+        "key": "ctrl+shift+a",
+        "mac": "cmd+shift+a",
+        "when": "editorTextFocus"
+      }
+    ],
+    "snippets": [
+      {
+        "language": "json",
+        "path": "./snippets/project-template.json"
+      },
+      {
+        "language": "json",
+        "path": "./snippets/video-config.json"
+      },
+      {
+        "language": "json",
+        "path": "./snippets/shorts-config.json"
+      },
+      {
+        "language": "markdown",
+        "path": "./snippets/script-template.md"
+      },
+      {
+        "language": "markdown",
+        "path": "./snippets/storyboard-template.md"
+      }
+    ],
+    "jsonValidation": [
+      {
+        "fileMatch": "**/.ygs-project.json",
+        "url": "./schemas/project-schema.json"
+      },
+      {
+        "fileMatch": "**/video-config.json",
+        "url": "./schemas/video-config-schema.json"
+      }
+    ]
+  },
+  "scripts": {
+    "vscode:prepublish": "npm run compile",
+    "compile": "tsc -p ./",
+    "watch": "tsc -watch -p ./",
+    "lint": "eslint src --ext ts",
+    "test": "node ./out/test/runTest.js",
+    "package": "vsce package",
+    "publish": "vsce publish"
+  },
+  "devDependencies": {
+    "@types/vscode": "^1.90.0",
+    "@types/node": "^20.0.0",
+    "typescript": "^5.3.0",
+    "eslint": "^8.56.0",
+    "@typescript-eslint/eslint-plugin": "^6.0.0",
+    "@typescript-eslint/parser": "^6.0.0",
+    "vsce": "^2.15.0"
+  }
+}

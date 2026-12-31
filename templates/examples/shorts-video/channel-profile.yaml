@@ -1,0 +1,185 @@
+# Channel Profile — one per channel identity
+# Used by agents to adapt tone, formatting, and assumptions to this channel.
+
+meta:
+  created: 2026-12-15
+  updated: 2026-12-15
+  channel_id: "UC_quickbytes"
+  handle: "@QuickBytesDev"
+
+identity:
+  name: "QuickBytes"
+  tagline: "One concept. Under a minute. Actually useful."
+  niche: "Developer micro-learning — one pattern, one command, one gotcha per Short"
+  audience_persona: "Busy engineers scrolling Shorts; want signal, not noise"
+  value_proposition: "No fluff. Every Short teaches one thing you can use today — with a link to the deep dive."
+
+brand:
+  voice:
+    tone: "dense, zero filler, respectful of time"
+    humor: "none — every second counts"
+    authority: "shows the command output; links to full video for proof"
+    prohibited:
+      ["intro/outro", "subscribe reminders in-video", "storytelling", "analogy"]
+  visual:
+    color_palette:
+      primary: "#000000"
+      accent: "#00FF88" # terminal green
+      highlight: "#FF3366" # error red
+      background: "#0D1117"
+      text: "#FFFFFF"
+    fonts:
+      code: "JetBrains Mono"
+      ui: "Inter"
+      caption: "Inter Bold"
+    logo_usage: "'>_' cursor icon; 'QB' monogram"
+    lower_third_template: "none" # no lower thirds in Shorts
+  music:
+    intro_track: "none"
+    bed_tracks: []
+    outro_track: "none"
+  sfx:
+    keystroke: "assets/sfx/mech-clack-short.wav"
+    pop: "assets/sfx/pop-50ms.wav"
+
+content_pillars:
+  - id: "one-liner-patterns"
+    label: "One-Liner Patterns"
+    description: "One CLI command / code snippet that solves a common problem"
+    frequency: "3x/week"
+    typical_duration: "30-45s"
+  - id: "gotcha-alerts"
+    label: "Gotcha Alerts"
+    description: "One surprising behavior that bites people — and the fix"
+    frequency: "2x/week"
+    typical_duration: "45-60s"
+  - id: "deep-dive-teasers"
+    label: "Deep Dive Teasers"
+    description: "60s hook for a long-form video — 'here's the punchline, go watch'"
+    frequency: "1x/week"
+    typical_duration: "50-60s"
+
+production_defaults:
+  resolution: "1080x1920" # vertical 9:16
+  fps: 60
+  codec: "h264_high"
+  bitrate: "15M"
+  audio_sample_rate: 48000
+  audio_bitrate: "128k"
+  recording_software: "OBS (vertical canvas) + asciinema (terminal) + After Effects (text animation)"
+  editor: "DaVinci Resolve (vertical timeline)"
+  caption_style:
+    font: "Inter Bold"
+    size: 72
+    color: "#FFFFFF"
+    background: "#000000CC"
+    position: "center-bottom"
+    max_lines: 1
+    animation: "typewriter (per word)"
+
+upload_defaults:
+  privacy: "public" # Shorts go public immediately
+  category: "Science & Technology"
+  language: "en"
+  tags_base:
+    - "shorts"
+    - "programming"
+    - "coding-tips"
+    - "developer-tools"
+  tags_per_pillar:
+    one-liner-patterns:
+      - "cli-tips"
+      - "one-liner"
+    gotcha-alerts:
+      - "debugging"
+      - "gotcha"
+    deep-dive-teasers:
+      - "tutorial"
+      - "deep-dive"
+  description_template: |
+    {one_line_summary}
+
+    🔗 Full video: {longform_url}
+    💻 Command: {command_snippet}
+
+    #Shorts #Coding #DeveloperTips
+
+  end_screen: false
+  cards: false
+
+community:
+  comment_policy: "Questions answered in replies; corrections pinned"
+  pinned_comment_template: |
+    💻 Command: {command_snippet}
+    🔗 Deep dive: {longform_url}
+
+  community_post_on_upload: false
+  shorts_from_longform: true
+  shorts_clips_per_video: 3
+  shorts_focus: "single command / single gotcha / single 'aha' moment"
+
+seo:
+  keyword_research_tool: "YouTube Shorts autocomplete + TikTok search"
+  title_patterns:
+    one-liner-patterns: "{Command} — {What It Does} #Shorts"
+    gotcha-alerts: "Why {Behavior} Happens (And The Fix) #Shorts"
+    deep-dive-teasers: "{Punchline} — Full Video Linked #Shorts"
+  thumbnail_style:
+    background: "terminal output (vertical crop)"
+    text: "none (title in caption)"
+    face: "none"
+    consistency: "same terminal theme; green=works, red=gotcha, blue=teaser"
+  description_first_150_chars: "N/A — Shorts rely on caption + algorithm"
+
+monetization:
+  ad_sense: true
+  sponsorships:
+    allowed: true
+    criteria: "dev tools only; 5s max mention; must show actual usage"
+    disclosure: "#ad in caption + verbal"
+  affiliates: []
+  products:
+    - "Newsletter: 'One Command a Day' (free)"
+    - "Cheat sheet PDFs (free, Gumroad)"
+
+analytics:
+  track:
+    - "avg_view_duration (target > 80%)"
+    - "replay_rate (looped views)"
+    - "longform_clickthrough (teaser → longform)"
+    - "subscribe_rate (per Short)"
+  review_cadence: "weekly"
+  action_thresholds:
+    avg_view_duration_below: 60 # %
+    action: "tighten hook; cut 2s"
+
+legal:
+  music_license: "none"
+  sfx_license: "custom_recorded"
+  code_license: "CC0 (all snippets)"
+  footage_sources:
+    - "screen_recorded (owned)"
+    - "terminal (owned)"
+  disclaimer_template: |
+    Code snippets CC0. Full context in linked long-form video.
+
+workflow:
+  approval_gates:
+    - "topic-fit"
+    - "timing-check"
+    - "final-cut"
+  typical_timeline_days: 2
+  batch_recording: true
+  batch_editing: true
+
+integrations:
+  github:
+    org: "QuickBytesDev"
+    auto_create_repo: false
+    repo_template: "none"
+  newsletter:
+    provider: "buttondown"
+    auto_draft_on_upload: true
+  analytics_export:
+    destination: "google-sheets"
+    frequency: "weekly"

@@ -1,0 +1,26 @@
+{
+  "YouTube Shorts Config": {
+    "prefix": "ygs-shorts",
+    "body": [
+      "{",
+      "  \"title\": \"${1:Short Title}\",",
+      "  \"description\": \"${2:Short description...}\",",
+      "  \"tags\": [",
+      "    \"#${3:shorts}\",",
+      "    \"#${4:viral}\",",
+      "    \"#${5:trending}\"",
+      "  ],",
+      "  \"thumbnail\": \"${6:assets/shorts-thumb.png}\",",
+      "  \"privacyStatus\": \"${7|private,unlisted,public|}\",",
+      "  \"publishAt\": \"${8:2024-01-15T10:00:00Z}\",",
+      "  \"language\": \"${9:en}\",",
+      "  \"categoryId\": \"${10:22}\",",
+      "  \"duration\": \"${11:60}\",",
+      "  \"aspectRatio\": \"${12:9:16}\",",
+      "  \"musicTrack\": \"${13:}\",",
+      "  \"remix\": ${14:false}",
+      "}"
+    ],
+    "description": "Create a YouTube Shorts configuration"
+  }
+}

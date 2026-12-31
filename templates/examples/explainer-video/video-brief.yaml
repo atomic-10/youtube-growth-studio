@@ -1,0 +1,70 @@
+# Video Brief — one per video project
+# Rule: DURATION SERVES CONTENT, NEVER THE REVERSE. Set a target only after
+# outlining what the content needs; if content outgrows or underfills the
+# target, change the target, not the content.
+
+meta:
+  created: 2026-12-15
+  updated: 2026-12-15
+  project_id: "explainer-001"
+
+topic:
+  title_working: "How YouTube's Recommendation Algorithm Actually Works"
+  one_line_promise: "Viewers will understand the core signals YouTube uses to rank videos and why click-through rate matters less than they think."
+  opportunity_score:
+    total: 82
+    provisional: false
+    notes: "Strong search volume for 'YouTube algorithm explained', low competition for technical deep-dives"
+  differentiation_angle: "Most videos oversimplify to 'CTR + watch time'; this breaks down the actual ranking signals (session time, satisfaction, novelty) with diagrams."
+
+audience:
+  target_segment: "Aspiring creators (10k-100k subs) who understand basics but want technical depth"
+  prior_knowledge: "Knows what CTR and AVD are; has seen basic 'how the algorithm works' videos"
+  why_they_click: "Wants to stop guessing and start making data-driven content decisions"
+
+content:
+  core_takeaway: "YouTube optimizes for viewer satisfaction across sessions, not individual video metrics — optimize for the viewer's session, not your video."
+  secondary_takeaways:
+    - "Home feed and Suggested use different ranking models"
+    - "Novelty bonus exists but decays fast — consistency beats viral spikes"
+    - "Satisfaction signals (surveys, shares, 'not interested') outweigh raw watch time"
+  questions_to_answer:
+    - "What's the difference between Home and Suggested ranking?"
+    - "Does external traffic help or hurt?"
+    - "How does the 'novelty bonus' actually work?"
+  open_questions:
+    - "Exact weight of satisfaction surveys vs behavioral signals (YouTube doesn't publish)"
+
+format:
+  type: "explainer"
+  target_duration: "12-15 min"
+  duration_note: "Target only — duration serves content, never the reverse."
+  pacing_style: "measured-technical"
+
+creative:
+  cta: "Subscribe for more technical deep-dives on creator growth"
+  hook_direction: "Counter-intuitive claim: 'Your CTR doesn't matter as much as you think — here's what actually does'"
+  references:
+    - "YouTube's official 'How YouTube Works' blog — we go deeper into ranking signals"
+    - "Paddy Galloway's algorithm videos — we add technical architecture diagrams"
+  characters_needed: []
+  visual_style_notes: "Clean motion graphics, system architecture diagrams, annotated screenshots of YouTube Studio analytics"
+
+constraints:
+  policy_flags: []
+  asset_constraints: "All diagrams original; YouTube Studio screenshots fall under fair use for educational commentary"
+  deadline: "2026-12-30"
+  hard_limits:
+    - "No claims about exact algorithm weights (not public)"
+    - "No 'hack the algorithm' framing"
+
+research:
+  report_path: "templates/examples/explainer-video/research-report.md"
+  claim_discipline: "Script asserts only VERIFIED claims as fact; UNVERIFIED hedged or cut; DISPUTED framed as contested."
+
+status:
+  stage: "researched"
+  approvals:
+    - { what: "topic-opportunity", who: "creator", when: "2026-12-10" }
+    - { what: "research-depth", who: "creator", when: "2026-12-14" }
+  blockers: []

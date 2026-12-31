@@ -1,0 +1,35 @@
+{
+  "YouTube Growth Studio Project": {
+    "prefix": "ygs-project",
+    "body": [
+      "{",
+      "  \"name\": \"${1:my-channel}\",",
+      "  \"version\": \"1.0.0\",",
+      "  \"description\": \"${2:YouTube channel for ${3:topic}}\",",
+      "  \"channels\": [",
+      "    \"${4:UCxxxxxxxxxxxxxxxxxxxx}\"",
+      "  ],",
+      "  \"defaultLanguage\": \"${5:en}\",",
+      "  \"brand\": {",
+      "    \"voice\": \"${6:friendly-expert}\",",
+      "    \"colors\": {",
+      "      \"primary\": \"${7:#FF0000}\",",
+      "      \"secondary\": \"${8:#FFFFFF}\",",
+      "      \"accent\": \"${9:#000000}\"",
+      "    },",
+      "    \"fonts\": {",
+      "      \"heading\": \"${10:Inter}\",",
+      "      \"body\": \"${11:Inter}\"",
+      "    }",
+      "  },",
+      "  \"production\": {",
+      "    \"resolution\": \"${12:1920x1080}\",",
+      "    \"fps\": ${13:30},",
+      "    \"codec\": \"${14:libx264}\",",
+      "    \"quality\": \"${15:high}\"",
+      "  }",
+      "}"
+    ],
+    "description": "Create a new YouTube Growth Studio project configuration"
+  }
+}

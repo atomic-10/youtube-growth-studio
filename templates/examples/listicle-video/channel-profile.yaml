@@ -1,0 +1,266 @@
+# Channel Profile — one per channel identity
+# Used by agents to adapt tone, formatting, and assumptions to this channel.
+
+meta:
+  created: 2026-12-15
+  updated: 2026-12-15
+  channel_id: "UC_mythbusters"
+  handle: "@AlgorithmMythBusters"
+
+identity:
+  name: "Algorithm MythBusters"
+  tagline: "Data over dogma. What actually grows channels."
+  niche: "YouTube growth strategy — algorithm literacy, myth busting, actionable frameworks"
+  audience_persona: "Creators 1k-100k subs who've tried 'optimization' and hit a wall; analytical, skeptical, want evidence"
+  value_proposition: "Every video debunks a widespread myth with real A/B data + gives a 3-step checklist you can use today. No guru fluff."
+  cta: "Download the free Myth-Buster Checklist (link in description)"
+
+brand:
+  voice:
+    tone: "evidence-based, slightly contrarian, respectful of creator intelligence"
+    humor: "dry, self-aware — 'we tested this so you don't have to'"
+    authority: "shows the data, names the sources, admits uncertainty"
+    prohibited:
+      [
+        "guru language ('secret', 'hack', 'explode')",
+        "fake urgency",
+        "unverifiable claims",
+        "selling courses in-video",
+      ]
+  visual:
+    color_palette:
+      primary: "#0F172A" # slate-900
+      accent: "#F59E0B" # amber-500 (data highlight)
+      highlight: "#EF4444" # red-500 (myth busted)
+      success: "#10B981" # emerald-500 (what works)
+      background: "#FFFFFF"
+      text: "#1E293B"
+      muted: "#64748B"
+    fonts:
+      heading: "Space Grotesk"
+      body: "Inter"
+      code: "JetBrains Mono"
+      caption: "Inter Medium"
+    logo_usage: "magnifying glass over 'MYTH' with red X"
+    lower_third_template: "templates/assets/lower-thirds/mythbuster.yaml"
+    watermark: "assets/branding/watermark-subtle.png"
+  music:
+    intro_track: "assets/music/mythbusters-intro-10s.wav"
+    bed_tracks:
+      - "assets/music/bed-investigative-loop.wav"
+      - "assets/music/bed-synthesis-loop.wav"
+    outro_track: "assets/music/outro-confident-8s.wav"
+  sfx:
+    myth_bust: "assets/sfx/myth-bust-impact.wav"
+    checkmark: "assets/sfx/check-pop.wav"
+    data_pop: "assets/sfx/data-pop.wav"
+    whoosh: "assets/sfx/whoosh-short.wav"
+
+content_pillars:
+  - id: "algorithm-myths"
+    label: "Algorithm Myths Debunked"
+    description: "One pervasive myth per video, busted with data"
+    frequency: "bi-weekly"
+    typical_duration: "10-15 min"
+    series: "7 Myths" # seasonal series
+  - id: "framework-videos"
+    label: "Growth Frameworks"
+    description: "Reusable mental models (e.g., 'Packaging-Retention-Consistency')"
+    frequency: "monthly"
+    typical_duration: "12-18 min"
+  - id: "case-studies"
+    label: "Channel Teardowns"
+    description: "Anonymized deep-dives: what worked, what didn't, why"
+    frequency: "monthly"
+    typical_duration: "15-20 min"
+  - id: "tool-reviews"
+    label: "Tool & Workflow Reviews"
+    description: "Honest takes on analytics tools, thumbnail testers, scripting aids"
+    frequency: "quarterly"
+    typical_duration: "8-12 min"
+
+production_defaults:
+  resolution: "3840x2160" # 4K master, 1080p deliverable
+  fps: 30
+  codec: "h264_high"
+  bitrate: "50M" # 4K master
+  audio_sample_rate: 48000
+  audio_bitrate: "192k"
+  recording_software: "OBS (screen capture) + DaVinci (talking head)"
+  editor: "DaVinci Resolve Studio"
+  caption_style:
+    font: "Inter"
+    size: 48
+    color: "#FFFFFF"
+    background: "#000000CC"
+    position: "bottom-center"
+    max_lines: 2
+    highlight_color: "#F59E0B" # amber for key terms
+
+upload_defaults:
+  privacy: "unlisted" # review via private link first
+  category: "Education"
+  language: "en"
+  tags_base:
+    - "YouTube algorithm"
+    - "YouTube growth"
+    - "creator economy"
+    - "content strategy"
+  tags_per_pillar:
+    algorithm-myths:
+      - "algorithm myths"
+      - "debunked"
+      - "data-driven"
+    framework-videos:
+      - "framework"
+      - "mental model"
+      - "strategy"
+    case-studies:
+      - "case study"
+      - "channel audit"
+      - "growth analysis"
+    tool-reviews:
+      - "tools"
+      - "review"
+      - "workflow"
+  description_template: |
+    {one_paragraph_summary}
+
+    EVIDENCE & SOURCES:
+    {source_list}
+
+    📋 FREE CHECKLIST: {checklist_url}
+    🎥 NEXT VIDEO: {next_video_url}
+    📧 NEWSLETTER: {newsletter_url}
+
+    CHAPTERS:
+    {chapter_list}
+
+    #YouTubeAlgorithm #YouTubeGrowth #CreatorEconomy
+
+  end_screen_template: "templates/assets/end-screens/mythbuster.yaml"
+  cards:
+    - timing: "mid-video"
+      type: "link"
+      target: "related_myth_video"
+    - timing: "end"
+      type: "playlist"
+      target: "myths-playlist"
+
+community:
+  comment_policy: "Data-driven discussion welcome. Anecdotes labeled as such. Corrections pinned."
+  pinned_comment_template: |
+    📊 SOURCES & DATA: {sources_url}
+    📋 CHECKLIST: {checklist_url}
+
+    Found an error? Reply with source — I'll pin corrections.
+
+  community_post_on_upload: true
+  community_post_template: |
+    New video: {title}
+
+    Myth busting: {myth_summary}
+
+    The data: {key_finding}
+
+    Checklist in description. What myth should I bust next?
+
+  shorts_from_longform: true
+  shorts_clips_per_video: 3
+  shorts_focus: "single myth bust + checklist item"
+
+seo:
+  keyword_research_tool: "Ahrefs + YouTube autocomplete + TikTok search"
+  title_patterns:
+    algorithm-myths: "{Number} {Topic} Myths Debunked (Data)"
+    framework-videos: "The {Framework Name} Framework: {Benefit}"
+    case-studies: "How {Anonymized Channel} Grew {X}% in {Time}"
+    tool-reviews: "{Tool Name} Review: Worth It for {Use Case}?"
+  thumbnail_style:
+    background: "clean gradient (slate → amber) or solid slate"
+    text: "large, 3 words max, Space Grotesk Bold"
+    face: "host, expressive reaction (shocked/skeptical/confident)"
+    consistency: "same template per series; myth=bust=red X, framework=green check"
+    elements:
+      - "myth number badge (top-left)"
+      - "data source badge (bottom-right)"
+      - "red X / green check overlay on key visual"
+  description_first_150_chars: "The YouTube algorithm doesn't care about {myth}. It cares about {reality}. Here's the data."
+
+monetization:
+  ad_sense: true
+  sponsorships:
+    allowed: true
+    criteria: "creator tools only (analytics, thumbnail, scripting); must demo honestly; no affiliate links in description"
+    disclosure: "Sponsored by {brand} — I only recommend tools I use. #ad"
+  affiliates:
+    - "TubeBuddy (legacy, disclosed)"
+    - "VidIQ (legacy, disclosed)"
+    - "Notion templates (own, Gumroad)"
+  products:
+    - "Myth-Buster Checklist PDF (free, email capture)"
+    - "Growth Framework Notion Template ($29)"
+    - "Channel Audit Service ($499, quarterly)"
+
+analytics:
+  track:
+    - "avg_view_duration (target > 55%)"
+    - "ctr (target > 4.5%)"
+    - "sub_per_video (target > 200)"
+    - "checklist_download_rate (target > 8%)"
+    - "newsletter_conversion"
+    - "return_viewer_rate"
+  review_cadence: "per video (48h) + monthly deep-dive"
+  action_thresholds:
+    avg_view_duration_below: 45
+    action: "restructure hook + retention beats"
+    ctr_below: 3.5
+    action: "re-test thumbnail; rewrite title"
+    checklist_download_below: 5
+    action: "improve CTA placement; simplify landing page"
+
+legal:
+  music_license: "Artlist (subscription) + custom compose"
+  sfx_license: "custom recorded + Artlist"
+  footage_sources:
+    - "self-captured (studio, screen)"
+    - "Pexels/Unsplash (CC0) for b-roll"
+    - "YouTube UI screenshots (fair use, commentary)"
+  data_sources:
+    - "YouTube Official Blog (public)"
+    - "Creator Insider (public)"
+    - "Anonymized partner channel data (with permission)"
+    - "YouTube Analytics API (with creator permission)"
+  disclaimer_template: |
+    Data from anonymized partner channels (n={n}), aggregated. Individual results vary.
+    Algorithm behavior inferred from public statements + observation; not internal documentation.
+    Not financial advice. Consult a professional for business decisions.
+
+workflow:
+  approval_gates:
+    - "topic_fit"
+    - "data_verification"
+    - "script_approval"
+    - "rough_cut"
+    - "final_cut"
+  typical_timeline_days: 14
+  batch_recording: false # each video unique research
+  batch_editing: false
+
+integrations:
+  github:
+    org: "AlgorithmMythBusters"
+    auto_create_repo: false
+    repo_template: "video-project-template"
+  newsletter:
+    provider: "beehiiv"
+    auto_draft_on_upload: true
+    segment: "myth-busters"
+  analytics_export:
+    destination: "google-sheets"
+    frequency: "per_video"
+    webhook: "https://api.mythbusters.internal/ingest"
+  notion:
+    workspace: "AlgorithmMythBusters"
+    database: "Video Tracker"
+    auto_create_page: true

@@ -1,0 +1,113 @@
+# Channel Profile — working document, populated by /channel-audit
+# Audience entries below are a HYPOTHESIS inferred from content, not a
+# measurement, unless real analytics are provided. Never invent metrics.
+
+meta:
+  created: 2026-12-15
+  updated: 2026-12-15
+
+channel:
+  name: "TechDeepDive"
+  url_or_handle: "@TechDeepDive"
+  niche: "Technical deep-dives into platform algorithms, creator growth systems, and software engineering for content creators"
+  stated_mission: "Help creators understand the systems they build on, so they can make better decisions instead of guessing."
+  tone: "analytical, evidence-based, no-hype, respects viewer intelligence"
+
+audience_persona:
+  primary:
+    demographics: "Ages 22-40, technical or semi-technical background, active creators or aspiring full-timers"
+    motivations: "Wants to grow channel sustainably; tired of generic 'consistency' advice; wants to understand WHY things work"
+    viewing_context: "Desktop deep-dives, often while working or researching; takes notes; re-watches complex sections"
+  secondary:
+    demographics: "Software engineers interested in recommender systems at scale"
+    motivations: "Curious about production ML systems; appreciates architectural diagrams and papers"
+    viewing_context: "Background listening + visual reference; shares with team"
+  aspirational:
+    description: "Product managers at creator tools companies; platform policy teams"
+
+content_pillars:
+  - name: "Platform Algorithm Deep-Dives"
+    description: "How YouTube/TikTok/Spotify recommendation actually works — papers + diagrams"
+    examples:
+      - "How YouTube's Recommendation Algorithm Actually Works"
+      - "TikTok's For You Page: The Interest Graph Explained"
+      - "Spotify's Discover Weekly: Collaborative Filtering at Scale"
+  - name: "Creator Growth Systems"
+    description: "Data-driven strategies for sustainable channel growth"
+    examples:
+      - "Why Your Retention Curve Flatlines at 30% (And How to Fix It)"
+      - "The Content Calendar System That Scales to 2 Videos/Week"
+  - name: "Technical Tooling for Creators"
+    description: "Custom scripts, automation, and workflows"
+    examples:
+      - "Automating Thumbnail A/B Testing with YouTube API"
+      - "Building a Personal Analytics Dashboard"
+
+tone_and_voice:
+  voice_notes: "Precise sentence structure; explains jargon when first used; avoids filler ('basically', 'essentially'); dry humor occasionally"
+  banned_patterns:
+    - "Hey guys / What's up"
+    - "This ONE trick / Secret / Hack"
+    - "Algorithm LOVES / HATES"
+    - "Guaranteed results"
+    - Unexplained acronyms
+  signature_moves:
+    - "Paper → Diagram → Plain English → Actionable"
+    - "Claim discipline tags on-screen: VERIFIED / UNVERIFIED / DISPUTED"
+    - "References section in description with DOIs/links"
+
+upload_cadence:
+  stated: "One deep-dive every 2 weeks"
+  actual_pattern: "~10-14 days historically; skipped Oct 2024 for burnout recovery"
+  formats_used:
+    - explainer
+    - build-log
+    - teardown
+
+differentiators:
+  - "Only channel citing academic papers + official engineering blogs for algorithm claims"
+  - "Visual system architecture diagrams for every major concept"
+  - "Explicit claim discipline (no presenting speculation as fact)"
+  - "Code/scripts in description for everything automated"
+
+known_gaps:
+  content:
+    - "Shorts-specific strategy (channel is long-form focused)"
+    - "Community tab / membership monetization"
+    - "Live streaming growth"
+  format:
+    - "No 'day in the life' or vlog content"
+    - "No interviews (could add expert conversations)"
+  packaging:
+    - "Thumbnails sometimes too text-heavy for mobile"
+    - "Titles optimized for search, not browse/click"
+  positioning:
+    - "Niche signals mixed: 'for creators' but also 'for engineers' — may need separate series"
+
+constraints:
+  time_budget: "15-20 hrs/week (part-time creator, full-time engineer)"
+  tools:
+    - "DaVinci Resolve (editing)"
+    - "After Effects (motion graphics)"
+    - "Python (data analysis, API scripts)"
+    - "Obsidian (research)"
+    - "YouTube Studio + YouTube Data API v3"
+  skills:
+    - "Video editing: advanced"
+    - "Motion graphics: intermediate"
+    - "Python/data: advanced"
+    - "ML/recommender systems: professional"
+    - "Thumbnail design: beginner"
+  team_size: "Solo (occasionally contracts thumbnail designer)"
+
+competitors:
+  named_by_creator:
+    - "Paddy Galloway (data-driven creator growth)"
+    - "YouTube Creators (official, but surface-level)"
+    - "Think Media (broad, beginner-focused)"
+    - "Veritasium (science communication style, not creator-focused)"
+  observations:
+    - "Most 'algorithm' channels either oversimplify or speculate — gap for technical rigor"
+    - "No one does architectural diagrams of recommender systems for creators"
+
+data_availability_notes: "Real analytics available for own channel only. Competitor metrics are public-facing only (views, subs). No access to YouTube internal data. All algorithm claims from published papers/blogs."

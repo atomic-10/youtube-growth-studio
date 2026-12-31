@@ -1,0 +1,108 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://github.com/navedul606/youtube-growth-studio/schemas/project-schema.json",
+  "title": "YouTube Growth Studio Project Configuration",
+  "type": "object",
+  "required": ["name", "version"],
+  "properties": {
+    "name": {
+      "type": "string",
+      "description": "Project/channel name",
+      "minLength": 1,
+      "maxLength": 100
+    },
+    "version": {
+      "type": "string",
+      "description": "Semantic version",
+      "pattern": "^\\d+\\.\\d+\\.\\d+(-[a-zA-Z0-9.-]+)?(\\+[a-zA-Z0-9.-]+)?$"
+    },
+    "description": {
+      "type": "string",
+      "description": "Project description",
+      "maxLength": 500
+    },
+    "channels": {
+      "type": "array",
+      "description": "YouTube channel IDs",
+      "items": {
+        "type": "string",
+        "pattern": "^UC[a-zA-Z0-9_-]{22}$"
+      },
+      "uniqueItems": true
+    },
+    "defaultLanguage": {
+      "type": "string",
+      "description": "Default language code (ISO 639-1)",
+      "pattern": "^[a-z]{2}(-[A-Z]{2})?$",
+      "default": "en"
+    },
+    "brand": {
+      "type": "object",
+      "description": "Brand identity configuration",
+      "properties": {
+        "voice": {
+          "type": "string",
+          "description": "Brand voice style",
+          "enum": [
+            "friendly-expert",
+            "authoritative",
+            "conversational",
+            "energetic",
+            "minimalist",
+            "storyteller"
+          ]
+        },
+        "colors": {
+          "type": "object",
+          "required": ["primary", "secondary", "accent"],
+          "properties": {
+            "primary": { "type": "string", "format": "color-hex" },
+            "secondary": { "type": "string", "format": "color-hex" },
+            "accent": { "type": "string", "format": "color-hex" }
+          }
+        },
+        "fonts": {
+          "type": "object",
+          "required": ["heading", "body"],
+          "properties": {
+            "heading": { "type": "string" },
+            "body": { "type": "string" }
+          }
+        }
+      }
+    },
+    "production": {
+      "type": "object",
+      "description": "Default production settings",
+      "properties": {
+        "resolution": {
+          "type": "string",
+          "enum": ["1920x1080", "2560x1440", "3840x2160", "1080x1920"],
+          "default": "1920x1080"
+        },
+        "fps": {
+          "type": "integer",
+          "enum": [24, 30, 60],
+          "default": 30
+        },
+        "codec": {
+          "type": "string",
+          "enum": [
+            "libx264",
+            "libx265",
+            "libvpx-vp9",
+            "h264_nvenc",
+            "hevc_nvenc"
+          ],
+          "default": "libx264"
+        },
+        "quality": {
+          "type": "string",
+          "enum": ["low", "medium", "high", "ultra"],
+          "default": "high"
+        }
+      }
+    }
+  },
+  "additionalProperties": false
+}

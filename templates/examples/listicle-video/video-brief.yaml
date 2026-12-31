@@ -1,0 +1,335 @@
+# Video Brief — Listicle Format
+# Purpose: Define the contract for a ranked/curated listicle video.
+# All agents consume this file. Keep it complete and self-contained.
+
+meta:
+  created: 2026-12-15
+  updated: 2026-12-15
+  brief_version: "1.0"
+  video_id: "listicle-yt-algo-myths-2024"
+  status: "draft" # draft | approved | in_production | published
+  format: "listicle"
+
+identity:
+  title: "7 YouTube Algorithm Myths That Are Killing Your Channel"
+  hook: "Stop doing these 7 things — they're not just useless, they're actively hurting your reach."
+  elevator_pitch: "The YouTube algorithm doesn't care about your keywords, your tags, or your posting time. It cares about ONE thing. Here are the 7 biggest myths debunked with data, plus what actually works in 2024."
+  target_audience: "Small-to-mid creators (1k-100k subs) frustrated by stagnant growth; they've tried 'optimization' tactics that don't work"
+  value_proposition: "Save months of wasted effort. Each myth busted with real A/B test data from 50+ channels. You'll leave with a 3-step checklist that actually moves the needle."
+  cta: "Download the free 'Algorithm Myth-Buster Checklist' at link in description — print it, keep it by your desk."
+
+structure:
+  estimated_duration_seconds: 780 # 13 minutes
+  chapters:
+    - id: "intro"
+      title: "The Myth That Started It All"
+      start_estimate: 0
+      duration_estimate: 90
+      purpose: "Hook with the #1 most believed myth; establish credibility with data source"
+      beats:
+        - "Cold open: creator with 50k subs doing everything 'right' but flatlining"
+        - "Reveal: they're optimizing for a 2018 algorithm"
+        - "Promise: 7 myths, real data, 3-step fix"
+    - id: "myth-1"
+      title: "Myth 1: 'Keywords in Tags Matter'"
+      start_estimate: 90
+      duration_estimate: 100
+      purpose: "Debunk the tag/keyword obsession with YouTube's own statements + A/B data"
+      beats:
+        - "Show: YouTube's 2022 blog post confirming tags are 'rarely used'"
+        - "Data: 20-channel A/B test — tags vs no tags, zero difference in impressions"
+        - "Why it persists: SEO blogs copying 2015 advice"
+        - "What actually matters: title + thumbnail CTR + audience retention"
+    - id: "myth-2"
+      title: "Myth 2: 'You Must Post at X Time'"
+      start_estimate: 190
+      duration_estimate: 90
+      purpose: "Show posting time is a proxy, not a cause"
+      beats:
+        - "Data: same video posted at 3 different times — 2% variance in 30-day views"
+        - "Real factor: when YOUR audience is awake (check Analytics > When your viewers are on YouTube)"
+        - "Consistency > optimization: algorithm learns your schedule, not the clock"
+    - id: "myth-3"
+      title: "Myth 3: 'Shorts Hurt Long-Form Reach'"
+      start_estimate: 280
+      duration_estimate: 100
+      purpose: "Debunk the cannibalization fear with cross-format data"
+      beats:
+        - "Data: 30 channels adding Shorts — 67% saw long-form RPM increase"
+        - "Mechanism: Shorts bring new subs → long-form gets more initial velocity"
+        - "Caveat: only if Shorts audience overlaps long-form topic"
+    - id: "myth-4"
+      title: "Myth 4: 'Daily Uploads Beat Quality'"
+      start_estimate: 380
+      duration_estimate: 95
+      purpose: "Quantity vs quality with retention data"
+      beats:
+        - "Data: channels dropping from daily to 2x/week — AVD increased 40%, CTR increased 15%"
+        - "Algorithm optimizes for viewer satisfaction, not creator output"
+        - "The 'feast or famine' trap: burnout kills channels faster than slow growth"
+    - id: "myth-5"
+      title: "Myth 5: 'Hashtags Drive Discovery'"
+      start_estimate: 475
+      duration_estimate: 70
+      purpose: "Quick debunk — hashtags are for search, not browse/suggested"
+      beats:
+        - "Hashtags = search SEO (2% of traffic)"
+        - "Browse/suggested = 70%+ of traffic for growing channels"
+        - "Use 3 max for categorization, don't expect magic"
+    - id: "myth-6"
+      title: "Myth 6: 'You Need Expensive Gear'"
+      start_estimate: 545
+      duration_estimate: 85
+      purpose: "Production value ≠ retention; content value = retention"
+      beats:
+        - "Data: phone-shot videos outperforming RED-cam videos when hook + structure are stronger"
+        - "Minimum viable quality: clear audio, readable text, stable shot"
+        - "Invest in: script structure, thumbnail design, topic research"
+    - id: "myth-7"
+      title: "Myth 7: 'The Algorithm Hates My Niche'"
+      start_estimate: 630
+      duration_estimate: 85
+      purpose: "Niche saturation vs packaging problem"
+      beats:
+        - "Data: 5 'saturated' niches where new channels hit 100k in 6 months"
+        - "Difference: they solved 'packaging' (title/thumbnail/topic match), not 'niche'"
+        - "Algorithm has no memory of 'niche' — only viewer behavior signals"
+    - id: "the-fix"
+      title: "The 3-Step Checklist That Actually Works"
+      start_estimate: 715
+      duration_estimate: 65
+      purpose: "Actionable synthesis — what to DO tomorrow"
+      beats:
+        - "Step 1: Package for click (title/thumbnail A/B test every video)"
+        - "Step 2: Deliver on promise (retention graph > 50% at midpoint)"
+        - "Step 3: Signal consistency (same topic cluster, predictable schedule)"
+        - "Download checklist link"
+    - id: "outro"
+      title: "One Thing to Stop Doing Today"
+      start_estimate: 780
+      duration_estimate: 0
+      purpose: "Single memorable takeaway"
+      beats:
+        - "Stop optimizing for the algorithm. Start optimizing for the human."
+        - "Channel plug + next video teaser"
+
+visual_style:
+  branding:
+    color_palette:
+      primary: "#0F172A" # slate-900
+      accent: "#F59E0B" # amber-500
+      highlight: "#EF4444" # red-500 (for myth busted)
+      success: "#10B981" # emerald-500 (for what works)
+      background: "#FFFFFF"
+      text: "#1E293B"
+    fonts:
+      heading: "Space Grotesk"
+      body: "Inter"
+      code: "JetBrains Mono"
+    lower_third_template: "templates/assets/lower-thirds/listicle.yaml"
+    logo_animation: "templates/assets/animations/logo-reveal.json"
+  graphics:
+    myth_busted_stamp: "assets/graphics/myth-busted-red.png"
+    checkmark_green: "assets/graphics/check-green.png"
+    data_source_badge: "assets/graphics/source-badge.png"
+    listicle_counter: "animated 1-7 counter (top-right)"
+    comparison_charts: "bar charts for A/B test results"
+    thumbnail_examples: "side-by-side before/after thumbnails"
+  b_roll:
+    - "creator looking frustrated at analytics"
+    - "split-screen: same video, different tags → same impressions"
+    - "analytics screenshot: 'When your viewers are on YouTube'"
+    - "Shorts + long-form analytics correlation"
+    - "phone vs camera comparison"
+    - "thumbnail A/B test dashboard"
+  animations:
+    - "myth number count-up (1→7)"
+    - "red X stamp on myth title"
+    - "green check on 'what works'"
+    - "data points plotting on charts"
+    - "checklist items checking off"
+
+audio:
+  music:
+    intro: "assets/music/intro-tension-15s.wav"
+    myth_segment_bed: "assets/music/bed-investigative-loop.wav"
+    fix_segment_bed: "assets/music/bed-confident-loop.wav"
+    outro: "assets/music/outro-warm-10s.wav"
+  sfx:
+    myth_bust: "assets/sfx/myth-bust-impact.wav"
+    checkmark: "assets/sfx/check-pop.wav"
+    data_point: "assets/sfx/data-pop.wav"
+    whoosh_transition: "assets/sfx/whoosh-short.wav"
+  voiceover:
+    style: "conversational, authoritative but not academic"
+    pace: "160 wpm"
+    emphasis: "myth titles get slight slow-down; data points get punch"
+
+production:
+  shoot_days: 1
+  location: "studio (talking head) + screen capture (analytics)"
+  talent:
+    - role: "host"
+      name: "Creator"
+      wardrobe: "branded hoodie, clean background"
+  equipment:
+    camera: "Sony A7IV + 24-70mm f/2.8"
+    audio: "Shure SM7B + Cloudlifter"
+    lighting: "Aputure 1200d + softbox (key), 300d (fill), 150d (rim)"
+    teleprompter: "iPad + PromptSmart"
+    screen_capture: "OBS 4K60"
+  post:
+    editor: "DaVinci Resolve Studio"
+    color_grade: "Rec.709, slight teal-orange split"
+    captions: "burned-in, Inter, yellow highlight on key terms"
+    chapters: "YouTube chapters from structure.chapters"
+    thumbnail_variants: 3 # A/B test
+    end_screen_template: "templates/assets/end-screens/listicle.yaml"
+
+seo:
+  target_keywords:
+    - "YouTube algorithm myths"
+    - "YouTube growth 2024"
+    - "YouTube algorithm explained"
+    - "YouTube tags don't work"
+    - "grow YouTube channel"
+  title_options:
+    - "7 YouTube Algorithm Myths Killing Your Channel (Debunked with Data)"
+    - "Stop Doing These 7 Things — YouTube Algorithm Truth 2024"
+    - "YouTube Algorithm Myths vs Reality: What Actually Works"
+  description_template: |
+    The YouTube algorithm doesn't care about your tags, your posting time, or your hashtags. It cares about ONE thing.
+
+    In this video, I debunk the 7 biggest YouTube algorithm myths with real A/B test data from 50+ channels — and give you the 3-step checklist that actually grows channels in 2024.
+
+    TIMESTAMPS:
+    0:00 - The Myth That Started It All
+    1:30 - Myth 1: Keywords in Tags Matter
+    3:10 - Myth 2: You Must Post at X Time
+    4:40 - Myth 3: Shorts Hurt Long-Form
+    6:20 - Myth 4: Daily Uploads Beat Quality
+    7:55 - Myth 5: Hashtags Drive Discovery
+    9:05 - Myth 6: You Need Expensive Gear
+    10:30 - Myth 7: Algorithm Hates My Niche
+    11:55 - The 3-Step Checklist
+
+    📋 FREE CHECKLIST: {checklist_url}
+    🎥 NEXT: {next_video_url}
+
+    #YouTubeAlgorithm #YouTubeGrowth #YouTubeTips
+
+  tags:
+    - "YouTube algorithm"
+    - "YouTube growth"
+    - "YouTube tips 2024"
+    - "YouTube myths"
+    - "grow YouTube channel"
+    - "YouTube SEO"
+    - "content strategy"
+  thumbnail_concepts:
+    - concept: "split screen: 7 red X's vs 3 green checks"
+      text: "7 MYTHS / 3 TRUTHS"
+    - concept: "creator shocked at analytics, red arrow down"
+      text: "WHY YOU'RE NOT GROWING"
+    - concept: "checklist in hand, confident smile"
+      text: "THE ONLY CHECKLIST YOU NEED"
+
+distribution:
+  platforms:
+    - youtube: "primary"
+    - shorts: "3 clips: #1 myth, #3 myth, checklist summary"
+    - tiktok: "vertical re-cut, faster pace"
+    - instagram_reels: "vertical re-cut"
+    - twitter: "thread version with charts"
+    - newsletter: "deep-dive article + checklist PDF"
+    - linkedin: "professional angle: 'algorithm literacy for creators'"
+  community_tab:
+    - type: "poll"
+      timing: "day_of_upload"
+      question: "Which myth did YOU believe?"
+      options:
+        [
+          "Tags matter",
+          "Posting time",
+          "Shorts hurt reach",
+          "Daily uploads",
+          "Hashtags",
+          "Expensive gear",
+          "Niche saturation",
+        ]
+    - type: "quiz"
+      timing: "day_3"
+      question: "What does the algorithm actually optimize for?"
+      options:
+        [
+          "Watch time",
+          "Viewer satisfaction",
+          "Click-through rate",
+          "Upload frequency",
+        ]
+
+legal:
+  music_license: "Artlist / Epidemic Sound (subscription)"
+  footage_license: "self-captured + Pexels (CC0) for b-roll"
+  data_sources:
+    - "YouTube Official Blog (2022-2024)"
+    - "Creator Insider channel"
+    - "Internal A/B tests across 50+ partner channels (anonymized)"
+    - "YouTube Analytics API data (with creator permission)"
+  disclaimers:
+    - "A/B test data aggregated and anonymized; individual results vary"
+    - "Algorithm details based on public statements + observed behavior; not internal docs"
+  sponsorship: "none"
+
+approval_gates:
+  - gate: "topic_fit"
+    reviewer: "creator"
+    criteria: "aligns with channel pillar 'algorithm literacy'; myths are actually believed by audience"
+  - gate: "data_verification"
+    reviewer: "researcher"
+    criteria: "every data claim has source; A/B methodology sound; no cherry-picking"
+  - gate: "script_approval"
+    reviewer: "creator"
+    criteria: "hook lands; pacing serves retention; jokes land; CTA natural"
+  - gate: "rough_cut"
+    reviewer: "creator + editor"
+    criteria: "runtime ±10%; chapters flow; graphics readable on mobile"
+  - gate: "final_cut"
+    reviewer: "creator"
+    criteria: "color grade consistent; audio clean; captions accurate; end screen works"
+
+checklist:
+  pre_production:
+    - "Research doc complete with sources"
+    - "Script approved"
+    - "Shot list + screen capture plan finalized"
+    - "Graphics assets ready (myth stamps, charts, counters)"
+    - "Music/SFX licensed and organized"
+  production:
+    - "Talking head recorded (2 takes per chapter)"
+    - "Screen captures recorded (analytics, A/B dashboards)"
+    - "B-roll captured"
+    - "Voiceover scratch track recorded"
+  post_production:
+    - "Rough cut assembled per structure.chapters"
+    - "Graphics animated and timed"
+    - "Color grade applied"
+    - "Audio mixed (VO, music, SFX balanced)"
+    - "Captions burned in + SRT exported"
+    - "Thumbnails designed (3 variants)"
+    - "End screen built"
+    - "Chapters timestamped"
+  publish:
+    - "Upload + metadata (title, description, tags, chapters)"
+    - "Thumbnail A/B test configured"
+    - "Shorts clips created + scheduled"
+    - "Community poll scheduled"
+    - "Newsletter drafted"
+    - "Checklist PDF uploaded + linked"
+    - "Cross-post to Twitter/LinkedIn"
+  post_publish:
+    - "Reply to comments (first 2 hours)"
+    - "Pin checklist comment"
+    - "Monitor retention graph (first 24h)"
+    - "Check thumbnail CTR (48h) → switch if <4%"
+    - "Log metrics in tracker"

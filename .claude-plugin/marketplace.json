@@ -4,6 +4,7 @@
   "owner": {
     "name": "naved"
   },
+  "version": "0.3.0",
   "plugins": [
     {
       "name": "youtube-growth-studio",

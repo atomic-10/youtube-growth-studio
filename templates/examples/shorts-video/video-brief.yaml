@@ -1,0 +1,68 @@
+# Video Brief — one per video project
+# Rule: DURATION SERVES CONTENT, NEVER THE REVERSE. Set a target only after
+# outlining what the content needs; if content outgrows or underfills the
+# target, change the target, not the content.
+
+meta:
+  created: 2026-12-15
+  updated: 2026-12-15
+  project_id: "shorts-001"
+
+topic:
+  title_working: "SQLite WAL Mode in 60 Seconds"
+  one_line_promise: "Viewers understand WAL mode — what it is, why it's faster for reads, and the one gotcha (checkpoints) — in under a minute."
+  opportunity_score:
+    total: 71
+    provisional: false
+    notes: "High search volume for 'SQLite WAL explained'; Shorts algorithm favors <60s technical content"
+  differentiation_angle: "Most explainers are 10+ min. This is the 'cheat sheet' version — diagram + one command to verify."
+
+audience:
+  target_segment: "Developers who use SQLite but never changed journal_mode"
+  prior_knowledge: "Knows SQLite is a file; has run .schema"
+  why_they_click: "Wants the 10% of WAL knowledge that solves 90% of their problems"
+
+content:
+  core_takeaway: "WAL = writers append to -wal file, readers snapshot. One command: PRAGMA journal_mode=WAL;"
+  secondary_takeaways:
+    - "Readers never block writers; writers never block readers"
+    - "Checkpoint merges -wal back to main DB (can be slow on large WAL)"
+    - "Default autocheckpoint = 1000 pages; tune with PRAGMA wal_autocheckpoint"
+  questions_to_answer:
+    - "What changes when I enable WAL?"
+    - "Why is my -wal file growing?"
+    - "When does checkpoint happen?"
+  open_questions: []
+
+format:
+  type: "shorts"
+  target_duration: "45-60 seconds"
+  duration_note: "HARD LIMIT: Shorts must be ≤60s. Duration serves content, never the reverse."
+  pacing_style: "rapid-fire: hook → concept → demo → gotcha → CTA"
+
+creative:
+  hook_direction: "Split screen: default mode (readers blocked) vs WAL mode (parallel) — 3 second visual"
+  references:
+    - "SQLite WAL doc (wal.html) — we show the one diagram that matters"
+  characters_needed: []
+  visual_style_notes: "Vertical 9:16. Animated diagram (3s) → terminal demo (10s) → gotcha callout (3s) → CTA (2s). Captions burned in."
+
+constraints:
+  policy_flags: []
+  asset_constraints: "All code CC0; SQLite public domain"
+  deadline: "2026-12-20"
+  hard_limits:
+    - "MUST be ≤60 seconds (YouTube Shorts hard limit)"
+    - "Vertical 9:16 only"
+    - "No long intro/outro — hook in first 1 second"
+    - "Captions required (burned in or auto-generated)"
+
+research:
+  report_path: "templates/examples/shorts-video/research-report.md"
+  claim_discipline: "Script asserts only VERIFIED claims as fact; UNVERIFIED hedged or cut; DISPUTED framed as contested."
+
+status:
+  stage: "briefed"
+  approvals:
+    - { what: "topic-fit", who: "creator", when: "2026-12-12" }
+  blockers: []

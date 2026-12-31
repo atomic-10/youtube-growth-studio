@@ -1,0 +1,229 @@
+# Channel Profile — one per channel identity
+# Used by agents to adapt tone, formatting, and assumptions to this channel.
+
+meta:
+  created: 2026-12-15
+  updated: 2026-12-15
+  channel_id: "UC_codebuilders"
+  handle: "@CodeBuildersLab"
+
+identity:
+  name: "CodeBuilders Lab"
+  tagline: "Build real software. Learn by shipping."
+  niche: "Developer education — live coding, architecture deep-dives, production patterns"
+  audience_persona: "Mid-to-senior engineers who want to see real workflows, not tutorials"
+  value_proposition: "No hello-world. Every video ships a working, extensible system you can fork."
+
+brand:
+  voice:
+    tone: "peer-to-peer, direct, lightly opinionated"
+    humor: "dry, self-deprecating, occasional 'this is terrible but it works'"
+    authority: "shows the messy middle — bugs, refactors, 'why did I do that?'"
+    prohibited:
+      ["clickbait", "fake urgency", "we/us when it's just me", "buy my course"]
+  visual:
+    color_palette:
+      primary: "#0D1117" # GitHub dark
+      accent: "#58A6FF" # GitHub blue
+      highlight: "#F78166" # coral for warnings/gotchas
+      background: "#161B22"
+      text: "#E6EDF3"
+    fonts:
+      code: "JetBrains Mono"
+      ui: "IBM Plex Sans"
+    logo_usage: "terminal cursor icon; lowercase 'cbl' wordmark"
+    lower_third_template: "templates/assets/lower-third-cbl.png"
+  music:
+    intro_track: "assets/audio/cbl-intro-8s.wav" # 8s, synth, loops cleanly
+    bed_tracks:
+      - "assets/audio/cbl-bed-1.wav" # low-energy, coding
+      - "assets/audio/cbl-bed-2.wav" # slightly more energy, explaining
+    outro_track: "assets/audio/cbl-outro-6s.wav"
+  sfx:
+    keystroke: "assets/sfx/keystroke-soft.wav"
+    error: "assets/sfx/error-chime.wav"
+    success: "assets/sfx/success-pop.wav"
+    transition: "assets/sfx/whoosh-200ms.wav"
+
+content_pillars:
+  - id: "build-logs"
+    label: "Build Logs"
+    description: "Empty folder → deployed system in one sitting"
+    frequency: "weekly"
+    typical_duration: "25-45 min"
+    series_format: true
+  - id: "architecture-teardowns"
+    label: "Architecture Teardowns"
+    description: "How [X] works under the hood — diagrams + code"
+    frequency: "biweekly"
+    typical_duration: "15-25 min"
+  - id: "pattern-deep-dives"
+    label: "Pattern Deep Dives"
+    description: "One pattern (e.g., 'idempotent writes'), multiple implementations"
+    frequency: "monthly"
+    typical_duration: "20-30 min"
+
+production_defaults:
+  resolution: "1920x1080"
+  fps: 30
+  codec: "h264_high"
+  bitrate: "12M"
+  audio_sample_rate: 48000
+  audio_bitrate: "192k"
+  recording_software: "OBS Studio (terminal capture) + asciinema (code)"
+  editor: "DaVinci Resolve"
+  caption_style:
+    font: "IBM Plex Sans"
+    size: 48
+    color: "#E6EDF3"
+    background: "#0D1117CC"
+    position: "bottom-center"
+    max_lines: 2
+
+upload_defaults:
+  privacy: "unlisted" # review first, then public
+  category: "Science & Technology"
+  language: "en"
+  tags_base:
+    - "coding"
+    - "software-engineering"
+    - "python"
+    - "architecture"
+    - "tutorial"
+  tags_per_pillar:
+    build-logs:
+      - "live-coding"
+      - "from-scratch"
+      - "deploy"
+    architecture-teardowns:
+      - "system-design"
+      - "deep-dive"
+    pattern-deep-dives:
+      - "design-patterns"
+      - "best-practices"
+  description_template: |
+    {one_line_summary}
+
+    Code: {github_url}
+    Deployed: {demo_url}
+
+    Chapters:
+    {chapters}
+
+    ---
+    Subscribe: https://youtube.com/@CodeBuildersLab
+    Newsletter: https://codebuilderslab.dev/newsletter
+    Discord: https://discord.gg/codebuilders
+
+  end_screen:
+    subscribe_button: true
+    related_video: "latest"
+    playlist_link: "build-logs"
+  cards:
+    - time: "0:30"
+      type: "link"
+      url: "{github_url}"
+      title: "Source Code"
+    - time: "50%"
+      type: "video"
+      video_id: "previous_build_log"
+      title: "Previous Build Log"
+
+community:
+  comment_policy: "technical discussion welcome; no 'first!' or self-promo"
+  pinned_comment_template: |
+    📥 Code: {github_url}
+    🚀 Deployed: {demo_url}
+    ❓ Questions? Drop them below — I reply to technical ones.
+
+  community_post_on_upload: true
+  community_post_template: |
+    New build log: {title}
+
+    This time we're building {one_liner}. The whole thing — API design, database schema, incremental sync, caching, deployment — in {duration}.
+
+    Code: {github_url}
+    Live demo: {demo_url}
+
+    What should we build next?
+
+  shorts_from_longform: true
+  shorts_clips_per_video: 3
+  shorts_focus: "single insight / gotcha / 'watch me debug this'"
+
+seo:
+  keyword_research_tool: "vidIQ + YouTube autocomplete"
+  title_patterns:
+    build-logs: "Building a {system} from Scratch ({language} + {framework})"
+    architecture-teardowns: "How {system} Works Under the Hood"
+    pattern-deep-dives: "{Pattern Name} — The Pattern {X} Engineers Use"
+  thumbnail_style:
+    background: "terminal screenshot (blurred) + code snippet"
+    text: "max 3 words, large, high contrast"
+    face: "none" # faceless channel
+    consistency: "same template per pillar"
+  description_first_150_chars: "Must contain primary keyword + clear promise"
+
+monetization:
+  ad_sense: true
+  sponsorships:
+    allowed: true
+    criteria: "dev tools, infra, learning platforms only; must use product honestly"
+    disclosure: "verbal + description + Sponsored tag"
+  affiliates:
+    - "JetBrains"
+    - "GitHub Copilot"
+    - "Fly.io"
+    - "Railway"
+  products:
+    - "Newsletter (free)"
+    - "Discord community (free)"
+    - "Deep-dive courses (paid, quarterly)"
+
+analytics:
+  track:
+    - "retention_graph (per video)"
+    - "ctr_by_impression (per thumbnail)"
+    - "subscriber_conversion (per video)"
+    - "code_clickthrough (github link clicks)"
+  review_cadence: "weekly"
+  action_thresholds:
+    ctr_below: 3.5 # %
+    avg_view_duration_below: 40 # %
+    action: "thumbnail/title A/B test next video"
+
+legal:
+  music_license: "epidemic_sound_creator_plan"
+  sfx_license: "custom_recorded + freesound_cc0"
+  code_license: "MIT (all repo code)"
+  footage_sources:
+    - "screen_recorded (owned)"
+    - "diagrams (excalidraw, owned)"
+  disclaimer_template: |
+    This video is for education. Code is MIT licensed.
+    Not sponsored unless stated. Affiliate links may earn commission.
+
+workflow:
+  approval_gates:
+    - "topic-fit"
+    - "script-outline"
+    - "rough-cut"
+    - "final-cut"
+  typical_timeline_days: 7
+  batch_recording: false
+  batch_editing: true
+
+integrations:
+  github:
+    org: "CodeBuildersLab"
+    auto_create_repo: true
+    repo_template: "templates/repo/build-log"
+  discord:
+    webhook_on_upload: "https://discord.com/api/webhooks/..."
+    announce_channel: "#new-videos"
+  newsletter:
+    provider: "buttondown"
+    auto_draft_on_upload: true
+  analytics_export:
+    destination: "google-sheets"
+    frequency: "daily"

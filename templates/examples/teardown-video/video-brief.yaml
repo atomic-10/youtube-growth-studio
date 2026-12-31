@@ -1,0 +1,72 @@
+# Video Brief — one per video project
+# Rule: DURATION SERVES CONTENT, NEVER THE REVERSE. Set a target only after
+# outlining what the content needs; if content outgrows or underfills the
+# target, change the target, not the content.
+
+meta:
+  created: 2026-12-15
+  updated: 2026-12-15
+  project_id: "teardown-001"
+
+topic:
+  title_working: "How SQLite Works: From SQL Text to B-Tree Pages on Disk"
+  one_line_promise: "Viewers understand exactly what happens when they run SELECT * — parsing, virtual machine, B-tree storage, WAL mode — with executable diagrams."
+  opportunity_score:
+    total: 82
+    provisional: false
+    notes: "Strong search volume for 'SQLite internals'; few videos go past 'it's a file'"
+  differentiation_angle: "Most content stops at 'SQLite is a file.' This shows the VDBE bytecode, page layout, and WAL checkpointing — with live visualization."
+
+audience:
+  target_segment: "Backend engineers, DB curious, systems programmers"
+  prior_knowledge: "Knows SQL, B-trees conceptually, has run EXPLAIN QUERY PLAN"
+  why_they_click: "Wants to stop treating the DB as a black box; debug performance from first principles"
+
+content:
+  core_takeaway: "SQLite compiles SQL → bytecode → B-tree ops → page I/O. Every layer is observable and tiny enough to fit in your head."
+  secondary_takeaways:
+    - "The VDBE (Virtual Database Engine) is a register machine — ~150 opcodes"
+    - "Pages are 4KB by default; B-tree nodes = pages; overflow = chained pages"
+    - "WAL mode: writers append to -wal, readers snapshot; checkpoint merges back"
+    - "EXPLAIN shows bytecode; .dbinfo shows page stats; PRAGMA integrity_check validates"
+  questions_to_answer:
+    - "What does EXPLAIN output actually mean?"
+    - "How does a 10GB DB fit in 4KB pages?"
+    - "Why does WAL make reads faster but checkpoints slower?"
+    - "When does SQLite rewrite the whole DB (VACUUM)?"
+  open_questions:
+    - "Exact page layout for WITHOUT ROWID tables (docs say 'different but similar')"
+
+format:
+  type: "teardown"
+  target_duration: "18-25 min"
+  duration_note: "Target only — duration serves content, never the reverse."
+  pacing_style: "diagram-first, then live REPL verification"
+
+creative:
+  hook_direction: "Open sqlite3 CLI, run .schema, then .dbinfo, then EXPLAIN — peel layers live"
+  references:
+    - "SQLite source code (sqlite3.c) — we read actual function names"
+    - "https://sqlite.org/fileformat.html — canonical page format doc"
+    - "https://sqlite.org/opcode.html — full VDBE opcode list"
+  characters_needed: []
+  visual_style_notes: "Excalidraw diagrams animated step-by-step; terminal REPL side-by-side; bytecode highlighting; page hex dump overlay"
+
+constraints:
+  policy_flags: []
+  asset_constraints: "All diagrams CC0; SQLite is public domain"
+  deadline: "2026-12-30"
+  hard_limits:
+    - "Don't say 'SQLite is slow for writes' — it's fast for its design; clarify tradeoffs"
+    - "Don't imply all DBs work this way — contrast with Postgres/MySQL where relevant"
+    - "No 'it's magic' — every step is readable C code"
+
+research:
+  report_path: "templates/examples/teardown-video/research-report.md"
+  claim_discipline: "Script asserts only VERIFIED claims as fact; UNVERIFIED hedged or cut; DISPUTED framed as contested."
+
+status:
+  stage: "briefed"
+  approvals:
+    - { what: "topic-fit", who: "creator", when: "2026-12-10" }
+  blockers: []

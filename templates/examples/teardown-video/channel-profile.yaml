@@ -1,0 +1,236 @@
+# Channel Profile — one per channel identity
+# Used by agents to adapt tone, formatting, and assumptions to this channel.
+
+meta:
+  created: 2026-12-15
+  updated: 2026-12-15
+  channel_id: "UC_systemsdeep"
+  handle: "@SystemsDeep"
+
+identity:
+  name: "Systems Deep"
+  tagline: "Peel the abstraction. See the machine."
+  niche: "Systems internals — databases, kernels, compilers, protocols"
+  audience_persona: "Engineers who read source code for fun; want mental models, not tutorials"
+  value_proposition: "Every video starts at the interface and goes down to the metal — diagrams + live REPL + source references."
+
+brand:
+  voice:
+    tone: "precise, respectful of viewer's intelligence, no hand-holding"
+    humor: "minimal; occasional 'the comment says X but the code does Y'"
+    authority: "shows actual source lines; cites file:function; admits when docs diverge"
+    prohibited:
+      - "analogy-heavy"
+      - "oversimplification"
+      - "it's just"
+      - "trust me"
+  visual:
+    color_palette:
+      primary: "#0A0E17" # near-black
+      accent: "#00D4AA" # teal
+      highlight: "#FF6B6B" # coral for "watch out"
+      background: "#111827"
+      text: "#F1F5F9"
+    fonts:
+      code: "Fira Code"
+      ui: "Space Grotesk"
+      diagram: "JetBrains Mono"
+    logo_usage: "stylized '⌘' + '▼' (down to metal); lowercase 'sd'"
+    lower_third_template: "templates/assets/lower-third-sd.png"
+  music:
+    intro_track: "assets/audio/sd-intro-6s.wav" # 6s, ambient, no beat
+    bed_tracks:
+      - "assets/audio/sd-bed-1.wav" # drone, thinking music
+      - "assets/audio/sd-bed-2.wav" # slight pulse, deeper sections
+    outro_track: "assets/audio/sd-outro-5s.wav"
+  sfx:
+    keystroke: "assets/sfx/mech-clack.wav"
+    transition: "assets/sfx/deep-hum-300ms.wav"
+    highlight: "assets/sfx/ping-soft.wav"
+
+content_pillars:
+  - id: "database-internals"
+    label: "Database Internals"
+    description: "Storage engines, query execution, concurrency, recovery"
+    frequency: "monthly"
+    typical_duration: "20-30 min"
+    series_format: true
+  - id: "kernel-systems"
+    label: "Kernel & Systems"
+    description: "Schedulers, memory management, syscalls, eBPF"
+    frequency: "monthly"
+    typical_duration: "25-35 min"
+  - id: "protocol-deep-dives"
+    label: "Protocol Deep Dives"
+    description: "HTTP/2, QUIC, gRPC, consensus (Raft/Paxos) — wire format up"
+    frequency: "biweekly"
+    typical_duration: "15-25 min"
+  - id: "compiler-runtime"
+    label: "Compiler & Runtime"
+    description: "SSA, register allocation, GC, JIT, WASM"
+    frequency: "monthly"
+    typical_duration: "20-30 min"
+
+production_defaults:
+  resolution: "1920x1080"
+  fps: 60 # smoother diagram animations
+  codec: "h264_high"
+  bitrate: "15M"
+  audio_sample_rate: 48000
+  audio_bitrate: "256k"
+  recording_software: "OBS (screen) + custom diagram animator (Python/Manim)"
+  editor: "DaVinci Resolve"
+  caption_style:
+    font: "Space Grotesk"
+    size: 44
+    color: "#F1F5F9"
+    background: "#0A0E17CC"
+    position: "bottom-center"
+    max_lines: 2
+
+upload_defaults:
+  privacy: "unlisted"
+  category: "Science & Technology"
+  language: "en"
+  tags_base:
+    - "systems-programming"
+    - "database-internals"
+    - "kernel"
+    - "compiler"
+    - "protocols"
+  tags_per_pillar:
+    database-internals:
+      - "sqlite"
+      - "btree"
+      - "wal"
+      - "storage-engine"
+    kernel-systems:
+      - "linux-kernel"
+      - "ebpf"
+      - "scheduler"
+    protocol-deep-dives:
+      - "http2"
+      - "quic"
+      - "raft"
+    compiler-runtime:
+      - "llvm"
+      - "wasm"
+      - "garbage-collection"
+  description_template: |
+    {one_line_summary}
+
+    Sources:
+    {source_links}
+
+    Chapters:
+    {chapters}
+
+    ---
+    Subscribe: https://youtube.com/@SystemsDeep
+    Newsletter: https://systemsdeep.dev (weekly source walkthroughs)
+    GitHub: https://github.com/SystemsDeep
+
+  end_screen:
+    subscribe_button: true
+    related_video: "latest"
+    playlist_link: "database-internals"
+  cards:
+    - time: "0:45"
+      type: "link"
+      url: "{source_repo_url}"
+      title: "Source Reference"
+    - time: "60%"
+      type: "playlist"
+      playlist_id: "database-internals"
+      title: "More Database Internals"
+
+community:
+  comment_policy: "technical corrections welcome; cite source file:line"
+  pinned_comment_template: |
+    📚 Sources: {source_links}
+    💬 Corrections? Reply with file:line — I'll pin the best ones.
+
+  community_post_on_upload: true
+  community_post_template: |
+    New teardown: {title}
+
+    We go from {start_layer} down to {end_layer}. {key_insight}.
+
+    Key source: {primary_source}
+
+    What system should we peel next?
+
+  shorts_from_longform: true
+  shorts_clips_per_video: 2
+  shorts_focus: "single 'aha' moment — one opcode, one page layout, one lock state"
+
+seo:
+  keyword_research_tool: "Ahrefs + GitHub trending + HN search"
+  title_patterns:
+    database-internals: "How {System} Works: {Specific Mechanism}"
+    kernel-systems: "Inside the {Kernel/Subsystem}: {Mechanism}"
+    protocol-deep-dives: "{Protocol} on the Wire: {Feature}"
+    compiler-runtime: "How {Compiler/Runtime} Does {Optimization/Feature}"
+  thumbnail_style:
+    background: "terminal with highlighted source code"
+    text: "max 2 words + system logo"
+    face: "none"
+    consistency: "same template per pillar; color-coded by pillar"
+  description_first_150_chars: "Must name the system + specific mechanism + 'source walkthrough'"
+
+monetization:
+  ad_sense: true
+  sponsorships:
+    allowed: true
+    criteria: "infra tools, observability, dev platforms; must demo real use"
+    disclosure: "verbal + description + Sponsored tag"
+  affiliates: []
+  products:
+    - "Newsletter (free, weekly source walkthroughs)"
+    - "Deep-dive PDF companions (paid, per video)"
+    - "Live workshop: 'Read the Source With Me' (paid, quarterly)"
+
+analytics:
+  track:
+    - "retention_at_source_reference"
+    - "ctr_by_thumbnail_style"
+    - "github_referral_clicks"
+    - "newsletter_conversion"
+  review_cadence: "per video"
+  action_thresholds:
+    retention_drop_at_source: 15 # % drop when showing source
+    action: "add more diagram context before source"
+
+legal:
+  music_license: "custom_composed (owned)"
+  sfx_license: "custom_recorded"
+  code_license: "MIT (demo code); source references fair use"
+  footage_sources:
+    - "screen_recorded (owned)"
+    - "diagrams (Manim/Excalidraw, owned)"
+    - "source code (SQLite, Linux, etc. — public domain / GPL / MIT)"
+  disclaimer_template: |
+    This video analyzes public source code for education.
+    Not affiliated with any project shown. Opinions are mine.
+
+workflow:
+  approval_gates:
+    - "topic-fit"
+    - "source-verified"
+    - "rough-cut"
+    - "final-cut"
+  typical_timeline_days: 14
+  batch_recording: false
+  batch_editing: true
+
+integrations:
+  github:
+    org: "SystemsDeep"
+    auto_create_repo: true
+    repo_template: "templates/repo/teardown"
+  newsletter:
+    provider: "ghost"
+    auto_draft_on_upload: true
+  analytics_export:
+    destination: "postgres"
+    frequency: "daily"

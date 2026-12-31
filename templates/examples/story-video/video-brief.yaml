@@ -1,0 +1,79 @@
+# Video Brief — one per video project
+# Rule: DURATION SERVES CONTENT, NEVER THE REVERSE. Set a target only after
+# outlining what the content needs; if content outgrows or underfills the
+# target, change the target, not the content.
+
+meta:
+  created: 2026-12-15
+  updated: 2026-12-15
+  project_id: "story-001"
+
+topic:
+  title_working: "The Bug That Deleted Production: A Debugging Story"
+  one_line_promise: "Viewers follow a real production incident from 3AM page to root cause — learning systematic debugging that transfers to their own systems."
+  opportunity_score:
+    total: 78
+    provisional: true
+    notes: "Provisional: need to sanitize real incident details; legal review pending"
+  differentiation_angle: "Not a 'lessons learned' post-mortem — a live reconstruction with the actual logs, the wrong turns, and the moment it clicked."
+
+audience:
+  target_segment: "On-call engineers, SREs, backend developers"
+  prior_knowledge: "Has been on call; knows logs, metrics, traces; wants better instincts"
+  why_they_click: "Wants to see how experienced engineers think under pressure — not the sanitized version"
+
+content:
+  core_takeaway: "Systematic debugging beats heroics. Hypothesis → test → eliminate. The tooling matters less than the discipline."
+  secondary_takeaways:
+    - "Start with 'what changed?' not 'what broke?'"
+    - "Correlation ≠ causation — the 3AM brain forgets this"
+    - "Write the reproduction script before fixing"
+    - "Post-incident: fix the detection, not just the symptom"
+  questions_to_answer:
+    - "How to stay systematic when paged at 3AM?"
+    - "What questions cut the search space fastest?"
+    - "When to escalate vs. when to keep digging?"
+    - "How to run a blameless post-mortem that actually changes things?"
+  open_questions:
+    - "Exact timeline sanitization level (legal pending)"
+    - "Whether to name the cloud provider (adds specificity vs. distraction)"
+
+format:
+  type: "story"
+  target_duration: "20-30 min"
+  duration_note: "Target only — duration serves content, never the reverse."
+  pacing_style: "narrative with live terminal reconstruction; chapter markers for each hypothesis"
+
+creative:
+  hook_direction: "Slack notification sound → 'Production DB CPU 100%' → screen share of actual dashboards"
+  references:
+    - "Google SRE Book Ch. 9 (Postmortem Culture)"
+    - "Debugging (Spinellis) — scientific method applied to code"
+    - "The Checklist Manifesto — under pressure, checklists save you"
+  characters_needed:
+    - "Narrator (creator)"
+    - "Slack/alert audio (recreated)"
+    - "Terminal as character (what it shows vs. what I think)"
+  visual_style_notes: "Split screen: timeline on left, terminal on right; thought bubbles for internal monologue; red/green hypothesis markers"
+
+constraints:
+  policy_flags: []
+  asset_constraints: "All logs sanitized; no real customer data; no real credentials"
+  deadline: "2027-01-10"
+  hard_limits:
+    - "No real company names, customer names, or PII"
+    - "No 'I'm a genius' framing — emphasize the process, not the person"
+    - "Don't skip the wrong turns — they're the lesson"
+    - "No vendor bashing — focus on patterns"
+
+research:
+  report_path: "templates/examples/story-video/research-report.md"
+  claim_discipline: "Script asserts only VERIFIED claims as fact; UNVERIFIED hedged or cut; DISPUTED framed as contested."
+
+status:
+  stage: "briefed"
+  approvals:
+    - { what: "topic-fit", who: "creator", when: "2026-12-08" }
+    - { what: "legal-sanitization", who: "legal", when: "pending" }
+  blockers:
+    - "Legal review of sanitized incident details"

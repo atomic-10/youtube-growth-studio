@@ -14,7 +14,9 @@
     "changelog": "node scripts/changelog.mjs",
     "version:patch": "node scripts/version-bump.mjs patch && node scripts/changelog.mjs",
     "version:minor": "node scripts/version-bump.mjs minor && node scripts/changelog.mjs",
-    "version:major": "node scripts/version-bump.mjs major && node scripts/changelog.mjs"
+    "version:major": "node scripts/version-bump.mjs major && node scripts/changelog.mjs",
+    "publish:marketplace": "node scripts/publish-marketplace.mjs",
+    "publish:marketplace:dry": "node scripts/publish-marketplace.mjs --dry-run"
   },
   "engines": {
     "node": ">=18.17.0"
@@ -22,7 +24,8 @@
   "devDependencies": {
     "husky": "^9.1.7",
     "lint-staged": "^15.2.0",
-    "prettier": "^3.2.0"
+    "prettier": "^3.2.0",
+    "zod": "^4.6.7"
   },
   "license": "MIT",
   "lint-staged": {

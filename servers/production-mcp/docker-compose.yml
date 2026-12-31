@@ -1,0 +1,33 @@
+# docker-compose.yml for YouTube Production MCP Server
+# Usage: docker-compose up --build
+
+services:
+  mcp:
+    build: .
+    container_name: youtube-production-mcp
+    stdin_open: true
+    tty: true
+    volumes:
+      - ${YGS_PROJECTS:-./projects}:/projects
+      - ${YGS_CONFIG:-./config}:/config
+    environment:
+      - YGS_ALLOWED_ROOTS=/projects
+      - NODE_ENV=production
+    # For development, override command to keep container running
+    # command: sleep infinity
+
+  # Development variant with hot reload
+  mcp-dev:
+    build:
+      context: .
+      dockerfile: Dockerfile.dev
+    container_name: youtube-production-mcp-dev
+    stdin_open: true
+    tty: true
+    volumes:
+      - .:/app
+      - ${YGS_PROJECTS:-./projects}:/projects
+      - /app/node_modules
+    environment:
+      - YGS_ALLOWED_ROOTS=/projects
+      - NODE_ENV=development

@@ -1,0 +1,226 @@
+{
+  "suite": "youtube-growth-studio",
+  "version": "0.1.0",
+  "date": "2026-12-31T13:51:58.702Z",
+  "environment": {
+    "node": "v26.15.0",
+    "platform": "win32",
+    "arch": "x64",
+    "cpus": 2,
+    "memory": "6MB heap / 3GB total"
+  },
+  "results": [
+    {
+      "name": "ffmpeg-simple-filtergraph",
+      "category": "ffmpeg",
+      "iterations": 1,
+      "unit": "ms",
+      "min": 766.4229999999998,
+      "max": 766.4229999999998,
+      "mean": 766.42,
+      "median": 766.4229999999998,
+      "p95": 766.4229999999998,
+      "p99": 766.4229999999998,
+      "stdDev": 0,
+      "timestamp": "2026-12-31T13:52:02.525Z",
+      "metadata": {
+        "filtergraph": "color source",
+        "frames": 30,
+        "preset": "ultrafast"
+      }
+    },
+    {
+      "name": "ffmpeg-complex-filtergraph",
+      "category": "ffmpeg",
+      "iterations": 1,
+      "unit": "ms",
+      "min": 2575.0566999999974,
+      "max": 2575.0566999999974,
+      "mean": 2575.06,
+      "median": 2575.0566999999974,
+      "p95": 2575.0566999999974,
+      "p99": 2575.0566999999974,
+      "stdDev": 0,
+      "timestamp": "2026-12-31T13:52:18.315Z",
+      "metadata": {
+        "filtergraph": "overlay + drawtext",
+        "frames": 90,
+        "preset": "medium"
+      }
+    },
+    {
+      "name": "ffprobe-qc-check",
+      "category": "ffmpeg",
+      "iterations": 1,
+      "unit": "ms",
+      "min": 315.1375000000007,
+      "max": 315.1375000000007,
+      "mean": 315.14,
+      "median": 315.1375000000007,
+      "p95": 315.1375000000007,
+      "p99": 315.1375000000007,
+      "stdDev": 0,
+      "timestamp": "2026-12-31T13:52:20.251Z",
+      "metadata": {
+        "operation": "ffprobe QC validation"
+      }
+    },
+    {
+      "name": "mcp-create-job",
+      "category": "mcp",
+      "iterations": 1,
+      "unit": "ms",
+      "min": 1.5514000000000578,
+      "max": 1.5514000000000578,
+      "mean": 1.55,
+      "median": 1.5514000000000578,
+      "p95": 1.5514000000000578,
+      "p99": 1.5514000000000578,
+      "stdDev": 0,
+      "timestamp": "2026-12-31T13:51:59.840Z",
+      "metadata": {
+        "tool": "create_job",
+        "operation": "job creation"
+      }
+    },
+    {
+      "name": "mcp-validate-path",
+      "category": "mcp",
+      "iterations": 1,
+      "unit": "ms",
+      "min": 0.7642000000000735,
+      "max": 0.7642000000000735,
+      "mean": 0.76,
+      "median": 0.7642000000000735,
+      "p95": 0.7642000000000735,
+      "p99": 0.7642000000000735,
+      "stdDev": 0,
+      "timestamp": "2026-12-31T13:51:59.849Z",
+      "metadata": {
+        "tool": "validate_output_path",
+        "operation": "path validation"
+      }
+    },
+    {
+      "name": "mcp-build-filtergraph",
+      "category": "mcp",
+      "iterations": 1,
+      "unit": "ms",
+      "min": 1.939200000000028,
+      "max": 1.939200000000028,
+      "mean": 1.94,
+      "median": 1.939200000000028,
+      "p95": 1.939200000000028,
+      "p99": 1.939200000000028,
+      "stdDev": 0,
+      "timestamp": "2026-12-31T13:51:59.858Z",
+      "metadata": {
+        "tool": "build_filtergraph",
+        "operation": "filtergraph generation"
+      }
+    },
+    {
+      "name": "mcp-schema-validation",
+      "category": "mcp",
+      "iterations": 1,
+      "unit": "ms",
+      "min": 0.4235000000001037,
+      "max": 0.4235000000001037,
+      "mean": 0.42,
+      "median": 0.4235000000001037,
+      "p95": 0.4235000000001037,
+      "p99": 0.4235000000001037,
+      "stdDev": 0,
+      "timestamp": "2026-12-31T13:51:59.866Z",
+      "metadata": {
+        "tool": "schema_validation",
+        "operation": "Zod schema parse (inline)"
+      }
+    },
+    {
+      "name": "agent-ref-check",
+      "category": "agent",
+      "iterations": 1,
+      "unit": "ms",
+      "min": 2327.0281999999997,
+      "max": 2327.0281999999997,
+      "mean": 2327.03,
+      "median": 2327.0281999999997,
+      "p95": 2327.0281999999997,
+      "p99": 2327.0281999999997,
+      "stdDev": 0,
+      "timestamp": "2026-12-31T13:52:05.068Z",
+      "metadata": {
+        "operation": "agent reference validation (21 agents, 69 instruction files)"
+      }
+    },
+    {
+      "name": "zod-schema-validation",
+      "category": "schema",
+      "iterations": 1,
+      "unit": "ms",
+      "min": 2.206100000000106,
+      "max": 2.206100000000106,
+      "mean": 2.21,
+      "median": 2.206100000000106,
+      "p95": 2.206100000000106,
+      "p99": 2.206100000000106,
+      "stdDev": 0,
+      "timestamp": "2026-12-31T13:51:59.840Z",
+      "metadata": {
+        "operation": "Zod schema validation (100 objects)"
+      }
+    },
+    {
+      "name": "fs-read-package-json",
+      "category": "fileio",
+      "iterations": 1,
+      "unit": "ms",
+      "min": 0.15429999999992106,
+      "max": 0.15429999999992106,
+      "mean": 0.15,
+      "median": 0.15429999999992106,
+      "p95": 0.15429999999992106,
+      "p99": 0.15429999999992106,
+      "stdDev": 0,
+      "timestamp": "2026-12-31T13:51:59.802Z",
+      "metadata": {
+        "operation": "fs.readFileSync (package.json)"
+      }
+    },
+    {
+      "name": "fs-write-temp",
+      "category": "fileio",
+      "iterations": 1,
+      "unit": "ms",
+      "min": 0.7839999999998781,
+      "max": 0.7839999999998781,
+      "mean": 0.78,
+      "median": 0.7839999999998781,
+      "p95": 0.7839999999998781,
+      "p99": 0.7839999999998781,
+      "stdDev": 0,
+      "timestamp": "2026-12-31T13:51:59.818Z",
+      "metadata": {
+        "operation": "fs.writeFileSync + unlink (10KB)"
+      }
+    },
+    {
+      "name": "full-test-suite",
+      "category": "test",
+      "iterations": 1,
+      "unit": "ms",
+      "min": 20562.5613,
+      "max": 20562.5613,
+      "mean": 20562.56,
+      "median": 20562.5613,
+      "p95": 20562.5613,
+      "p99": 20562.5613,
+      "stdDev": 0,
+      "timestamp": "2026-12-31T13:53:12.465Z",
+      "metadata": {
+        "operation": "npm test (check:agents + test:mcp + test:e2e)"
+      }
+    }
+  ]
+}
