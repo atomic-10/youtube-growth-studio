@@ -1,0 +1,39 @@
+# ADR Template
+
+## Title
+
+[Short descriptive title]
+
+## Status
+
+Proposed | Accepted | Superseded | Deprecated
+
+## Context
+
+What is the issue that we're seeing that is motivating this decision or change?
+
+## Decision
+
+What is the change that we're proposing or have decided to implement?
+
+## Consequences
+
+What becomes easier or more difficult to do because of this change?
+
+### Positive
+
+-
+
+### Negative
+
+-
+
+### Neutral
+
+-
+
+## Links
+
+- Related ADRs:
+- Related issues:
+- Related PRs:

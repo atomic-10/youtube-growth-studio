@@ -1,0 +1,40 @@
+name: Question / Help
+description: Ask a question about usage, setup, or workflow
+title: "[Question] "
+labels: ["question"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Have a question? Check the docs first:
+        - [Setup Guide](https://github.com/navedul606/youtube-growth-studio/blob/main/docs/SETUP.md)
+        - [Production Workflow](https://github.com/navedul606/youtube-growth-studio/blob/main/docs/PRODUCTION-WORKFLOW.md)
+        - [Capabilities & Limitations](https://github.com/navedul606/youtube-growth-studio/blob/main/docs/CAPABILITIES.md)
+        - [Plugin Spec](https://github.com/navedul606/youtube-growth-studio/blob/main/docs/PLUGIN-SPEC.md)
+  - type: textarea
+    id: question
+    attributes:
+      label: Your Question
+      description: What do you need help with?
+      placeholder: How do I configure YGS_ALLOWED_ROOTS for multiple drives?
+    validations:
+      required: true
+  - type: textarea
+    id: context
+    attributes:
+      label: Context (Optional)
+      description: What are you trying to achieve? What have you tried?
+      placeholder: |
+        I'm trying to run `/render-final` but getting permission errors.
+        I've set YGS_ALLOWED_ROOTS=C:\Videos;D:\Projects
+    validations:
+      required: false
+  - type: checkboxes
+    id: checklist
+    attributes:
+      label: Checklist
+      options:
+        - label: I've checked the docs linked above
+          required: true
+        - label: This is not a bug report or feature request
+          required: true

@@ -1,0 +1,62 @@
+# Dependabot configuration for YouTube Growth & Production Studio
+# Updates npm dependencies and GitHub Actions
+
+version: 2
+updates:
+  # npm dependencies for production MCP server
+  - package-ecosystem: "npm"
+    directory: "servers/production-mcp"
+    schedule:
+      interval: "weekly"
+      day: "monday"
+      time: "09:00"
+      timezone: "UTC"
+    labels:
+      - "dependencies"
+      - "npm"
+    commit-message:
+      prefix: "deps(npm):"
+      include: "scope"
+    open-pull-requests-limit: 5
+    reviewers:
+      - "navedul606"
+    assignees:
+      - "navedul606"
+
+  # GitHub Actions workflow dependencies
+  - package-ecosystem: "github-actions"
+    directory: "/"
+    schedule:
+      interval: "weekly"
+      day: "monday"
+      time: "09:00"
+      timezone: "UTC"
+    labels:
+      - "dependencies"
+      - "github-actions"
+    commit-message:
+      prefix: "deps(actions):"
+      include: "scope"
+    open-pull-requests-limit: 3
+    reviewers:
+      - "navedul606"
+    assignees:
+      - "navedul606"
+
+  # Allow customizing update behavior for specific packages
+  # Example: group minor/patch updates for @modelcontextprotocol/sdk
+  - package-ecosystem: "npm"
+    directory: "servers/production-mcp"
+    groups:
+      mcp-sdk:
+        patterns:
+          - "@modelcontextprotocol/*"
+        update-types:
+          - "minor"
+          - "patch"
+      zod:
+        patterns:
+          - "zod"
+        update-types:
+          - "minor"
+          - "patch"

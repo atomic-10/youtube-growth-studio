@@ -1,0 +1,31 @@
+{
+  "name": "youtube-growth-studio",
+  "version": "0.1.0",
+  "description": "YouTube Growth & Production Studio - A Claude Code plugin for planning, researching, scripting, producing, and reviewing YouTube videos.",
+  "type": "module",
+  "scripts": {
+    "prepare": "husky",
+    "check:agents": "node scripts/check-agent-refs.mjs",
+    "test:mcp": "cd servers/production-mcp && npm test",
+    "test:e2e": "node tests/e2e/render-e2e.mjs",
+    "test": "npm run check:agents && npm run test:mcp && npm run test:e2e",
+    "format": "prettier --write \"**/*.{js,json,md,yml,yaml}\"",
+    "lint": "prettier --check \"**/*.{js,json,md,yml,yaml}\"",
+    "changelog": "node scripts/changelog.mjs",
+    "version:patch": "node scripts/version-bump.mjs patch && node scripts/changelog.mjs",
+    "version:minor": "node scripts/version-bump.mjs minor && node scripts/changelog.mjs",
+    "version:major": "node scripts/version-bump.mjs major && node scripts/changelog.mjs"
+  },
+  "engines": {
+    "node": ">=18.17.0"
+  },
+  "devDependencies": {
+    "husky": "^9.1.7",
+    "lint-staged": "^15.2.0",
+    "prettier": "^3.2.0"
+  },
+  "license": "MIT",
+  "lint-staged": {
+    "*": "prettier --ignore-unknown --write"
+  }
+}

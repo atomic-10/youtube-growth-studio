@@ -1,0 +1,45 @@
+# CODEOWNERS for YouTube Growth & Production Studio
+# These users/teams will be requested for review on matching files
+
+# Global owners (review everything)
+@navedul606
+
+# Core plugin configuration
+/.claude-plugin/ @navedul606
+/.mcp.json @navedul606
+/scripts/ @navedul606
+
+# Agents
+/agents/ @navedul606
+
+# Commands
+/commands/ @navedul606
+
+# Skills
+/skills/ @navedul606
+
+# Templates
+/templates/ @navedul606
+
+# Documentation
+/docs/ @navedul606
+/README.md @navedul606
+/CHANGELOG.md @navedul606
+/CONTRIBUTING.md @navedul606
+/SECURITY.md @navedul606
+
+# Production MCP Server
+/servers/production-mcp/ @navedul606
+
+# Tests
+/tests/ @navedul606
+
+# CI/CD
+/.github/workflows/ @navedul606
+/.github/dependabot.yml @navedul606
+
+# Configuration files
+/*.json @navedul606
+/*.yml @navedul606
+/*.yaml @navedul606
+/*.md @navedul606
